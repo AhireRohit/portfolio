@@ -149,6 +149,66 @@ export const PROJECTS = [
       de: 'Synchronisierter Regler & Zahlenfeld (1–250) mit klarer Validierung und sichtbarer Korrektur beim Verlassen des Feldes.',
     },
   },
+  {
+    id: 'eisen-und-atem',
+    index: '06',
+    type: 'web',
+    name: 'EISEN & ATEM',
+    city: 'Berlin, DE (Concept)',
+    address: 'Portfolio Concept · Sample Data',
+    href: './eisen-und-atem/',
+    accent: '#FF4D1C',
+    desktopImg: './screenshots/eisen-und-atem-desktop.png',
+    mobileImg: './screenshots/eisen-und-atem-mobile.png',
+    category: { en: 'Fitness Studio · Live Concept', de: 'Kraftstudio · Live-Konzept' },
+    tagline: {
+      en: 'Industrial strength studio with class filtering & membership estimator.',
+      de: 'Reduziertes Kraftstudio mit Kursplan-Filter und Beitragsrechner.',
+    },
+    stack: ['Class Filter', 'Billing Calc', 'Bebas Neue', 'Free Unsplash Photos'],
+    need: {
+      en: 'Members want to filter weekly training sessions by focus and compare monthly vs. annual pricing before visiting.',
+      de: 'Mitglieder wollen Kurse nach Schwerpunkt filtern und Monats- vs. Jahrespreise sofort vergleichen.',
+    },
+    design: {
+      en: 'Obsidian concrete aesthetic with safety-orange accents, Bebas Neue display headlines, and real free-license gym photography.',
+      de: 'Dunkle Beton-Ästhetik mit Signalorange, Bebas Neue Headlines und freien Fitness-Fotos.',
+    },
+    interaction: {
+      en: 'Interactive schedule filter (Strength / HIIT / Mobility) paired with a live monthly/annual tier calculator.',
+      de: 'Interaktiver Kursplan-Filter (Kraft / HIIT / Mobility) kombiniert mit Monats-/Jahres-Beitragsrechner.',
+    },
+  },
+  {
+    id: 'atelier-anlass',
+    index: '07',
+    type: 'web',
+    name: 'Atelier Anlass',
+    city: 'Cologne, DE (Concept)',
+    address: 'Portfolio Concept · Sample Data',
+    href: './atelier-anlass/',
+    accent: '#DFB166',
+    desktopImg: './screenshots/atelier-anlass-desktop.png',
+    mobileImg: './screenshots/atelier-anlass-mobile.png',
+    category: { en: 'Event Planner · Live Concept', de: 'Eventplanung · Live-Konzept' },
+    tagline: {
+      en: 'Editorial celebration studio with interactive guest & budget estimator.',
+      de: 'Editorial Eventagentur mit interaktivem Gäste- und Budgetrechner.',
+    },
+    stack: ['Budget Estimator', 'Style Filter', 'Cormorant Serif', 'Free Unsplash Photos'],
+    need: {
+      en: 'Couples and corporate hosts want an immediate sense of style direction and realistic budget range before reaching out.',
+      de: 'Paare und Firmenkunden wollen Stilrichtung und groben Kostenrahmen direkt vor dem Erstkontakt einordnen.',
+    },
+    design: {
+      en: 'Warm champagne ivory, deep plum night mode, antique gold accents, and atmospheric candlelit photography.',
+      de: 'Champagner-Elfenbein, dunkler Pflaumenmodus, Altgold und stimmungsvolle Event-Fotografie.',
+    },
+    interaction: {
+      en: 'Live event budget estimator combining format, guest slider (20–300), and optional modules with filterable mood cards.',
+      de: 'Live-Budgetrechner aus Format, Gäste-Regler (20–300) und Modulen plus filterbare Stilkarten.',
+    },
+  },
 ];
 
 export const LAB_NODES = [

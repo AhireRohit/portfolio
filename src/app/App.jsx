@@ -404,19 +404,19 @@ export default function App() {
               <h2>
                 {isDe ? (
                   <>
-                    Fünf <em>lebendige</em> Web-Konzepte
+                    Sieben <em>lebendige</em> Web-Konzepte
                   </>
                 ) : (
                   <>
-                    Five <em>distinct</em> interactive concepts
+                    Seven <em>distinct</em> interactive concepts
                   </>
                 )}
               </h2>
             </div>
             <p className="h-sub">
               {isDe
-                ? 'Vertikal scrollen, um horizontal durch echte Betriebskonzepte aus Deutschland zu gleiten. Karte anklicken für die Vollbild-Ansicht.'
-                : 'Scroll vertically to glide horizontally through five bespoke live demos built for real independent businesses in Germany. Click any card for fullscreen inspection.'}
+                ? 'Vertikal scrollen, um horizontal durch die Live-Konzepte zu gleiten. Karte anklicken für die Vollbild-Ansicht.'
+                : 'Scroll vertically to glide horizontally through seven bespoke live demos. Click any card for fullscreen inspection.'}
             </p>
           </div>
 

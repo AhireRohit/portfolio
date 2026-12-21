@@ -16,6 +16,8 @@ export default defineConfig({
         cinema: resolve(__dirname, 'theatiner-film/index.html'),
         bar: resolve(__dirname, 'sonderbar/index.html'),
         print: resolve(__dirname, 'copy-now/index.html'),
+        gym: resolve(__dirname, 'eisen-und-atem/index.html'),
+        events: resolve(__dirname, 'atelier-anlass/index.html'),
       },
     },
   },

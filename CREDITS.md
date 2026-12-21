@@ -31,6 +31,10 @@ No photos, logos, or layouts were copied from Google Maps or from the businesses
 | `public/images/cinema-hero.jpg` | 1950s arthouse cinema auditorium | Original AI-generated editorial image created for this portfolio; safe for public GitHub redistribution |
 | `public/images/bar-hero.jpg` | Smoked amber cocktail in crystal coupe | Original AI-generated editorial image created for this portfolio; safe for public GitHub redistribution |
 | `public/images/print-hero.jpg` | Color swatches, cotton paper, and notebook | Original AI-generated editorial image created for this portfolio; safe for public GitHub redistribution |
+| `public/images/gym-hero.jpg` | Matte black barbell on gym floor | Free Unsplash License — photo by Victor Freitas (`images.unsplash.com/photo-1556817411-51d71c36cd87`) |
+| `public/images/gym-training.jpg` | Athlete barbell training in dark gym | Free Unsplash License — photo by @VisualsByRoyalZ (`images.unsplash.com/photo-1605296867724-fa87a8ef53fd`) |
+| `public/images/event-hero.jpg` | Candlelit reception dinner table | Free Unsplash License — photo by Taylor Gray (`images.unsplash.com/photo-1647296020397-8ef9f36afe99`) |
+| `public/images/event-detail.jpg` | Decorated candlelit event table detail | Free Unsplash License — photo by Tómas Rekstad (`images.unsplash.com/photo-1758705477576-8783430d55b6`) |
 
 ## Typography
 

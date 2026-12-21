@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATELIER ANLASS — Eventplanung &amp; Inszenierung</title>
+    <meta name="description" content="Portfolio-Konzept für eine unabhängige Eventagentur mit interaktivem Budgetrechner und Stil-Galerie." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip">Zum Budgetrechner springen</a>
+
+    <header class="ev-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-kicker" data-i18n="brandKicker">EVENTPLANUNG · KÖLN</span>
+          <span class="brand-name">Atelier Anlass</span>
+        </a>
+        <div class="header-right">
+          <nav class="nav" aria-label="Hauptnavigation" data-i18n-aria="navAria">
+            <a href="#konzepte" data-i18n="navConcepts">Konzepte</a>
+            <a href="#kalkulator" data-i18n="navCalc">Budgetrechner</a>
+            <a href="#prozess" data-i18n="navProcess">Ablauf</a>
+          </nav>
+          <div id="pref-controls"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i18n="heroEyebrow">DEMO-KONZEPT · HOCHZEITEN, GALAS &amp; KULTUR</p>
+            <h1 data-i18n-html="heroTitle">Feste mit <em>Atmosphäre</em> und ruhiger Hand.</h1>
+            <p class="lead" data-i18n="heroLead">
+              Von intimen Candlelight-Dinnern bis zu kuratierten Firmenabenden: Wir verbinden Szenografie, Floristik, Licht und Ablaufplanung zu Abenden, die bleiben.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#kalkulator" data-i18n="ctaCalc">Budget grob planen</a>
+              <a class="btn btn-outline" href="#konzepte" data-i18n="ctaConcepts">Stile entdecken</a>
+            </div>
+          </div>
+          <figure class="hero-frame">
+            <img src="../images/event-hero.jpg" alt="Festlich gedeckte Tafel mit hohen Kerzen, Blumenarrangement und Weingläsern" width="1200" height="800" />
+            <figcaption data-i18n="heroCaption">Foto: Taylor Gray / Unsplash (kostenlose Lizenz)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="concepts-section" id="konzepte">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-i18n="conEyebrow">Kuratierte Formate</p>
+              <h2 data-i18n="conTitle">Anlässe &amp; Stimmungen</h2>
+            </div>
+            <div class="filter-bar" role="group" aria-label="Formate filtern" data-i18n-aria="filterAria">
+              <button type="button" class="filter-btn is-active" data-filter="alle" aria-pressed="true" data-i18n="fAll">Alle</button>
+              <button type="button" class="filter-btn" data-filter="hochzeit" aria-pressed="false" data-i18n="fWedding">Hochzeit</button>
+              <button type="button" class="filter-btn" data-filter="business" aria-pressed="false" data-i18n="fBusiness">Firmen-Event</button>
+              <button type="button" class="filter-btn" data-filter="dinner" aria-pressed="false" data-i18n="fDinner">Private Dinner</button>
+            </div>
+          </div>
+          <div class="concepts-grid" id="concepts-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="calc-section" id="kalkulator">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-i18n="calcEyebrow">Lokal im Browser · Musterwerte</p>
+              <h2 data-i18n="calcTitle">Interaktiver Budgetrahmen</h2>
+            </div>
+            <p class="section-note" data-i18n="calcNote">Reine Orientierung mit fiktiven Beispielwerten. Es werden keine Anfragen oder Daten übermittelt.</p>
+          </div>
+
+          <div class="calc-layout">
+            <div class="calc-controls">
+              <fieldset>
+                <legend data-i18n="lType">1. Veranstaltungsart</legend>
+                <div class="choice-row" id="type-row">
+                  <button type="button" class="choice-btn is-selected" data-type="hochzeit" aria-pressed="true" data-i18n="tWedding">Hochzeit</button>
+                  <button type="button" class="choice-btn" data-type="business" aria-pressed="false" data-i18n="tBusiness">Firmen-Event</button>
+                  <button type="button" class="choice-btn" data-type="gala" aria-pressed="false" data-i18n="tGala">Gala / Kultur</button>
+                  <button type="button" class="choice-btn" data-type="dinner" aria-pressed="false" data-i18n="tDinner">Private Dinner</button>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend><span data-i18n="lGuests">2. Gästezahl</span>: <strong id="guests-val">80</strong></legend>
+                <input type="range" id="guests-range" min="20" max="300" step="10" value="80" aria-label="Gästezahl wählen" data-i18n-aria="guestsAria" />
+                <div class="range-marks"><span>20</span><span>160</span><span>300</span></div>
+              </fieldset>
+
+              <fieldset>
+                <legend data-i18n="lAddons">3. Optionale Module</legend>
+                <div class="addon-grid">
+                  <label class="addon-pill"><input type="checkbox" value="floral" checked /> <span data-i18n="aFloral">Floraldesign &amp; Kerzen</span></label>
+                  <label class="addon-pill"><input type="checkbox" value="music" checked /> <span data-i18n="aMusic">Live-Musik / DJ</span></label>
+                  <label class="addon-pill"><input type="checkbox" value="light" /> <span data-i18n="aLight">Lichtkonzept</span></label>
+                  <label class="addon-pill"><input type="checkbox" value="photo" /> <span data-i18n="aPhoto">Editorial-Fotografie</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <aside class="calc-summary" aria-live="polite">
+              <span class="summary-kicker" data-i18n="sumKicker">UNVERBINDLICHER RICHTWERT</span>
+              <div class="summary-range" id="summary-range">0 € – 0 €</div>
+              <dl class="summary-details" id="summary-details"></dl>
+              <p class="summary-disclaimer" data-i18n="sumDisclaimer">Beispielrechnung ohne verbindliches Angebot oder Buchungsfunktion.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="process-section" id="prozess">
+        <div class="container process-grid">
+          <div class="process-copy">
+            <p class="eyebrow" data-i18n="procEyebrow">Arbeitsweise</p>
+            <h2 data-i18n="procTitle">Von der ersten Idee bis zur letzten Kerze.</h2>
+            <ol class="process-steps">
+              <li><strong data-i18n="p1t">Kuratierung &amp; Budget</strong><span data-i18n="p1b">Raumgefühl, Prioritäten und realistischer Kostenrahmen.</span></li>
+              <li><strong data-i18n="p2t">Design &amp; Gewerke</strong><span data-i18n="p2b">Stimmige Auswahl aus Floristik, Kulinarik, Musik und Licht.</span></li>
+              <li><strong data-i18n="p3t">Ruhige Regie vor Ort</strong><span data-i18n="p3b">Zeitplan, Koordination und unauffällige Begleitung am Abend.</span></li>
+            </ol>
+          </div>
+          <figure class="detail-frame">
+            <img src="../images/event-detail.jpg" alt="Intime Tischdekoration mit brennender Kerze und zarten Blumen" width="1200" height="800" />
+            <figcaption data-i18n="detailCaption">Foto: Tómas Rekstad / Unsplash (kostenlose Lizenz)</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ev-footer">
+      <div class="container footer-inner">
+        <strong>Atelier Anlass · Portfolio-Konzept (Musterdaten)</strong>
+        <a href="../" data-i18n="backLink">← Zurück zum Portfolio</a>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

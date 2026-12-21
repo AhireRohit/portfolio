@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EISEN &amp; ATEM — Kraftstudio &amp; Conditioning in Berlin</title>
+    <meta name="description" content="Portfolio-Konzept für ein modernes Kraft- und Conditioning-Studio mit interaktivem Kursplan und Mitgliedschaftsrechner." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip">Zum Kursplan springen</a>
+
+    <header class="gym-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark">EISEN &amp; ATEM</span>
+          <span class="brand-sub" data-i18n="brandSub">KRAFT · CONDITIONING · BERLIN</span>
+        </a>
+        <div class="header-right">
+          <nav class="nav" aria-label="Hauptnavigation" data-i18n-aria="navAria">
+            <a href="#kursplan" data-i18n="navSchedule">Kursplan</a>
+            <a href="#mitgliedschaft" data-i18n="navPricing">Mitgliedschaft</a>
+            <a href="#studio" data-i18n="navStudio">Studio</a>
+          </nav>
+          <div id="pref-controls"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i18n="heroEyebrow">DEMO-KONZEPT · BERLIN-KREUZBERG</p>
+            <h1 data-i18n-html="heroTitle">STARKES EISEN.<br />KLARER <span>FOKUS.</span></h1>
+            <p class="lead" data-i18n="heroLead">
+              Ein fokussiertes Performance-Studio ohne Ablenkung: Freihanteln, geführte Kleingruppen, olympisches Gewichtheben und gezielte Mobility-Sessions.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-accent" href="#kursplan" data-i18n="ctaSchedule">Kursplan ansehen</a>
+              <a class="btn btn-outline" href="#mitgliedschaft" data-i18n="ctaPricing">Beitrag berechnen</a>
+            </div>
+            <div class="hero-stats">
+              <div><strong class="mono">06:00–22:00</strong><span data-i18n="statHours">Mo–Sa geöffnet (Muster)</span></div>
+              <div><strong class="mono">MAX 10</strong><span data-i18n="statGroup">Athleten pro Kurs</span></div>
+              <div><strong class="mono">1.200 m²</strong><span data-i18n="statSpace">Trainingsfläche</span></div>
+            </div>
+          </div>
+          <figure class="hero-media">
+            <img src="../images/gym-hero.jpg" alt="Mattschwarze Langhantel mit Gewichtsscheiben auf dunklem Studioboden" width="1200" height="800" />
+            <figcaption data-i18n="heroCaption">Foto: Victor Freitas / Unsplash (kostenlose Lizenz)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="schedule-section" id="kursplan">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-i18n="schedEyebrow">Muster-Wochenplan</p>
+              <h2 data-i18n="schedTitle">KURSPLAN</h2>
+            </div>
+            <p class="section-note" data-i18n="schedNote">Alle Kurse und Zeiten sind fiktive Beispielangaben zur Demonstration der Filterfunktion.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Kurse filtern" data-i18n-aria="filterAria">
+            <button type="button" class="filter-btn is-active" data-cat="alle" aria-pressed="true" data-i18n="fAll">Alle</button>
+            <button type="button" class="filter-btn" data-cat="kraft" aria-pressed="false" data-i18n="fStrength">Kraft</button>
+            <button type="button" class="filter-btn" data-cat="hiit" aria-pressed="false" data-i18n="fHiit">HIIT &amp; Conditioning</button>
+            <button type="button" class="filter-btn" data-cat="mobility" aria-pressed="false" data-i18n="fMobility">Mobility</button>
+          </div>
+
+          <div class="class-grid" id="class-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="pricing-section" id="mitgliedschaft">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-i18n="priceEyebrow">Lokaler Rechner · Musterpreise</p>
+              <h2 data-i18n="priceTitle">MITGLIEDSCHAFT</h2>
+            </div>
+            <div class="billing-toggle" role="group" aria-label="Zahlungsrhythmus" data-i18n-aria="billingAria">
+              <button type="button" class="bill-btn is-active" data-bill="monthly" aria-pressed="true" data-i18n="billMonthly">Monatlich</button>
+              <button type="button" class="bill-btn" data-bill="annual" aria-pressed="false" data-i18n="billAnnual">Jährlich (−15 %)</button>
+            </div>
+          </div>
+
+          <div class="tier-grid" id="tier-grid"></div>
+          <div class="calc-summary" id="calc-summary" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="studio-section" id="studio">
+        <div class="container studio-grid">
+          <figure class="studio-media">
+            <img src="../images/gym-training.jpg" alt="Athlet beim intensiven Langhanteltraining im abgedunkelten Kraftstudio" width="1200" height="800" />
+            <figcaption data-i18n="studioCaption">Foto: @VisualsByRoyalZ / Unsplash (kostenlose Lizenz)</figcaption>
+          </figure>
+          <div class="studio-copy">
+            <p class="eyebrow" data-i18n="studioEyebrow">Trainingsphilosophie</p>
+            <h2 data-i18n="studioTitle">KEIN LÄRM. NUR FORTSCHRITT.</h2>
+            <p data-i18n="studioBody">
+              Offene Plattformen, kalibrierte Scheiben, erfahrene Coaches und eine ruhige Community. Alles ist auf langfristigen Kraftaufbau und saubere Technik ausgelegt.
+            </p>
+            <p class="concept-badge" data-i18n="conceptBadge">
+              Hinweis: Eigenständiges Portfolio-Konzept ohne realen Geschäftsbetrieb. Keine Buchung oder Zahlung aktiv.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="gym-footer">
+      <div class="container footer-inner">
+        <strong>EISEN &amp; ATEM · Portfolio-Konzept (Musterdaten)</strong>
+        <a href="../" data-i18n="backLink">← Zurück zum Portfolio</a>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
