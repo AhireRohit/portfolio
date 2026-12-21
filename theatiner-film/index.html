@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Theatiner Filmtheater München — Arthouse-Kino in der Theatinerpassage</title>
+    <meta
+      name="description"
+      content="Portfolio-Konzept für das Theatiner Filmtheater in München: Denkmalgeschütztes 1950er-Jahre-Programmkino mit Beispiel-Spielplan und Date-Switcher."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip">Zum Spielplan springen</a>
+
+    <header class="cinema-header">
+      <div class="container header-bar">
+        <a class="brand" href="#top">
+          <span class="brand-mark">THEATINER</span>
+          <span class="brand-sub">FILMKUNST · MÜNCHEN</span>
+        </a>
+        <div class="header-right">
+          <nav class="nav" aria-label="Hauptnavigation" data-i18n-aria="navAria">
+            <a href="#spielplan" data-i18n="navSchedule">Beispiel-Spielplan</a>
+            <a href="#haus" data-i18n="navHouse">Das Haus</a>
+            <a href="#besuch" data-i18n="navVisit">Besuch</a>
+            <a class="official-btn" href="https://theatiner-film.de" target="_blank" rel="noopener noreferrer" data-i18n="navOfficial">
+              Offizielles Programm ↗
+            </a>
+          </nav>
+          <div id="pref-controls"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="poster-hero" id="top">
+        <div class="container hero-layout">
+          <div class="hero-type">
+            <p class="marquee-kicker" data-i18n="heroKicker">Theatinerstraße 32 · Seit den 1950ern</p>
+            <h1 data-i18n-html="heroTitle">
+              KINO<br />
+              FÜR DEN<br />
+              <em>zweiten</em> BLICK.
+            </h1>
+            <p class="hero-lead" data-i18n="heroLead">
+              Ein denkmalgeschütztes Arthouse-Kino in der Münchner Theatinerpassage — internationale Spiel-, Dokumentar- und Kunstfilme überwiegend in Originalfassung mit Untertiteln (OV/OmU).
+            </p>
+            <div class="hero-ctas">
+              <a class="btn btn-burgundy" href="#spielplan" data-i18n="ctaSchedule">Zum Beispiel-Spielplan</a>
+              <a class="btn btn-brass" href="https://theatiner-film.de" target="_blank" rel="noopener noreferrer" data-i18n="ctaOfficial">
+                Aktuelles Programm auf theatiner-film.de ↗
+              </a>
+            </div>
+          </div>
+
+          <figure class="hero-visual">
+            <img
+              src="../images/cinema-hero.jpg"
+              alt="Stimmungsvoller Kinosaal im Stil der 1950er-Jahre mit tiefroten Samtsesseln und warmem Projektorlicht"
+              width="1200"
+              height="800"
+            />
+            <figcaption data-i18n="heroCaption">Symbolbild · Denkmalgeschütztes Arthouse-Flair</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="schedule-section" id="spielplan">
+        <div class="container">
+          <div class="schedule-head">
+            <div>
+              <p class="eyebrow" data-i18n="schedEyebrow">Interaktive Vorschau</p>
+              <h2 data-i18n="schedTitle">WOCHENSPIELPLAN</h2>
+            </div>
+            <div class="sample-banner" role="note" data-i18n-html="sampleBanner">
+              <strong>Hinweis: Beispiel-Spielplan (Musterdaten)</strong> — Alle Filmtitel, Zeiten und Vorstellungen unten sind zur Demonstration des Layouts erfunden. Das reale Programm finden Sie unter
+              <a href="https://theatiner-film.de" target="_blank" rel="noopener noreferrer">theatiner-film.de ↗</a>.
+            </div>
+          </div>
+
+          <div class="date-strip" role="tablist" aria-label="Spieltag wählen" data-i18n-aria="stripAria" id="date-strip"></div>
+
+          <div class="screenings-grid" id="screenings-grid" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="house-section" id="haus">
+        <div class="container house-grid">
+          <div class="house-stat-card">
+            <span class="stat-label" data-i18n="stat1Label">Architektur</span>
+            <p class="stat-value">1950er</p>
+            <p data-i18n="stat1Body">Denkmalgeschütztes Original-Interieur mitten in der Theatinerpassage.</p>
+          </div>
+          <div class="house-stat-card">
+            <span class="stat-label" data-i18n="stat2Label">Schwerpunkt</span>
+            <p class="stat-value">OV / OmU</p>
+            <p data-i18n="stat2Body">Schwerpunkt auf anspruchsvollem internationalem und europäischem Autorenkino.</p>
+          </div>
+          <div class="house-stat-card">
+            <span class="stat-label" data-i18n="stat3Label">Kasse &amp; Kontakt</span>
+            <p class="stat-value">089 223183</p>
+            <p data-i18n="stat3Body">Telefonische Kartenreservierung während der regulären Öffnungszeiten möglich.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="visit-section" id="besuch">
+        <div class="container visit-grid">
+          <div class="visit-block">
+            <p class="eyebrow" data-i18n="hoursEyebrow">Öffnungszeiten</p>
+            <h3 data-i18n="hoursTitle">Kino &amp; Kasse</h3>
+            <ul class="hours">
+              <li><span data-i18n="hoursMonSat">Montag – Samstag</span><span>16:00 – 22:00</span></li>
+              <li><span data-i18n="hoursSun">Sonntag</span><span>11:00 – 22:00</span></li>
+            </ul>
+            <p class="muted" data-i18n="hoursNote">Alle Zeiten entsprechen den öffentlichen Angaben auf theatiner-film.de.</p>
+          </div>
+
+          <div class="visit-block">
+            <p class="eyebrow" data-i18n="addrEyebrow">Adresse</p>
+            <h3>Theatiner Filmtheater</h3>
+            <address>
+              Theatinerstraße 32 (Theatinerpassage)<br />
+              80333 München
+            </address>
+            <div class="visit-links">
+              <a class="btn btn-burgundy" href="https://www.google.com/maps/search/?api=1&query=Theatiner+Filmtheater+Theatinerstra%C3%9Fe+32+80333+M%C3%BCnchen" target="_blank" rel="noopener noreferrer">
+                Google Maps ↗
+              </a>
+              <a class="btn btn-outline-light" href="https://theatiner-film.de" target="_blank" rel="noopener noreferrer">
+                theatiner-film.de ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="cinema-footer">
+      <div class="container footer-inner">
+        <strong>Theatiner Filmtheater · Theatinerstraße 32, 80333 München</strong>
+        <p class="concept-note" data-i18n-html="footerNote">
+          Unabhängiges Portfolio-Konzept ohne geschäftliche Verbindung zum Kino. Der gezeigte Spielplan enthält ausschließlich fiktive Musterdaten zur Veranschaulichung der Oberfläche. Reales Programm: <a href="https://theatiner-film.de" target="_blank" rel="noopener noreferrer">theatiner-film.de</a>.
+        </p>
+        <a class="back-link" href="../" data-i18n="backLink">← Zurück zur Portfolio-Übersicht</a>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

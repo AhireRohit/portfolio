@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gasthaus zum Rauhen Mann — Badische Küche in Freiburg</title>
+    <meta
+      name="description"
+      content="Portfolio-Konzept für das Gasthaus zum Rauhen Mann in Freiburg im Breisgau: Badische Klassiker, hausgemachte Flammkuchen und saisonale Tagesgerichte."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip">Zum Inhalt springen</a>
+
+    <header class="masthead">
+      <div class="container masthead-inner">
+        <a class="brand" href="#top">
+          <span class="brand-kicker" data-i18n="brandKicker">Seit 1995 · Altstadt Freiburg</span>
+          <span class="brand-name">Gasthaus zum Rauhen Mann</span>
+        </a>
+        <div class="header-right">
+          <nav class="nav" aria-label="Hauptnavigation" data-i18n-aria="navAria">
+            <a href="#speisekarte" data-i18n="navMenu">Speisekarte</a>
+            <a href="#tagesgerichte" data-i18n="navDaily">Tagesgerichte</a>
+            <a href="#besuch" data-i18n="navVisit">Besuch &amp; Reservierung</a>
+            <a class="tel-pill" href="tel:+4976135697">0761 35697</a>
+          </nav>
+          <div id="pref-controls"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-editorial">
+            <p class="eyebrow" data-i18n="heroEyebrow">Im Viertel „Insel“ nahe dem Schwabentor</p>
+            <h1 data-i18n="heroTitle">Badische Wirtshausküche mit Ruhe &amp; Charakter.</h1>
+            <p class="lead" data-i18n="heroLead">
+              Ehrliche regionale Küche, ofenfrische Flammkuchen und wechselnde saisonale Gerichte in einem der ältesten Viertel Freiburgs.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#speisekarte" data-i18n="ctaMenu">Zur Speisekarte</a>
+              <a class="btn btn-outline" href="#besuch" data-i18n="ctaReserve">Tisch telefonisch anfragen</a>
+            </div>
+            <div class="hero-hours" data-i18n-html="heroHours">
+              <span>Di–Sa 12:00–22:00 (Küche bis 21:15)</span>
+              <span aria-hidden="true">·</span>
+              <span>So 12:00–17:00 (Küche bis 15:30)</span>
+              <span aria-hidden="true">·</span>
+              <span>Mo Ruhetag</span>
+            </div>
+          </div>
+
+          <figure class="hero-frame">
+            <img
+              src="../images/restaurant-hero.jpg"
+              alt="Hausgemachter Flammkuchen auf Holzbrett und Käsespätzle mit Röstzwiebeln im warmen Kerzenschein"
+              width="1200"
+              height="800"
+            />
+            <figcaption data-i18n="heroCaption">Symbolbild · Badische Wirtshausküche</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="menu-section" id="speisekarte">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow" data-i18n="menuEyebrow">Abgeglichener Auszug</p>
+              <h2 data-i18n="menuTitle">Speisekarte</h2>
+            </div>
+            <p class="sample-note" data-i18n-html="menuNote">
+              Auswahl und Preise abgeglichen mit der offiziellen Speisekarte (<a href="https://www.rauher-mann.de/speisekarte/" target="_blank" rel="noopener noreferrer">rauher-mann.de/speisekarte ↗</a>). Stand ohne Gewähr — Änderungen vor Ort möglich.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Speisekarte filtern" data-i18n-aria="filterAria">
+            <button class="filter-btn is-active" data-filter="alle" type="button" aria-pressed="true" data-i18n="fAll">Alle Gerichte</button>
+            <button class="filter-btn" data-filter="flammkuchen" type="button" aria-pressed="false" data-i18n="fFlamm">Flammkuchen</button>
+            <button class="filter-btn" data-filter="vegetarisch" type="button" aria-pressed="false" data-i18n="fVeg">Vegetarisch</button>
+            <button class="filter-btn" data-filter="klassiker" type="button" aria-pressed="false" data-i18n="fClassic">Badische Klassiker</button>
+            <button class="filter-btn" data-filter="desserts" type="button" aria-pressed="false" data-i18n="fDessert">Desserts</button>
+          </div>
+
+          <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+
+          <div class="official-menu-link">
+            <a class="btn btn-outline" href="https://www.rauher-mann.de/speisekarte/" target="_blank" rel="noopener noreferrer" data-i18n="officialMenuBtn">
+              Vollständige offizielle Speisekarte öffnen ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="daily-section" id="tagesgerichte">
+        <div class="container daily-grid">
+          <div class="daily-copy">
+            <p class="eyebrow" data-i18n="dailyEyebrow">Feste Wochentradition</p>
+            <h2 data-i18n="dailyTitle">Alemannische Tagesgerichte</h2>
+            <p data-i18n="dailyLead">
+              Neben der festen Karte pflegt das Haus traditionelle Wochentage mit regionalen Klassikern — genau so, wie man sie aus der badischen Küche kennt.
+            </p>
+            <ul class="daily-list">
+              <li>
+                <span class="day" data-i18n="dTue">Zieschdig (Dienstag)</span>
+                <span class="dish">Leberle</span>
+              </li>
+              <li>
+                <span class="day" data-i18n="dFri">Fridig (Freitag)</span>
+                <span class="dish" data-i18n="dFriDish">Fischgericht</span>
+              </li>
+              <li>
+                <span class="day" data-i18n="dSat">Samschdig (Samstag)</span>
+                <span class="dish">Ochsenfleisch</span>
+              </li>
+            </ul>
+            <p class="small-muted" data-i18n="dailyNote">
+              Verfügbarkeit und genaue Zubereitung richten sich nach Saison und Tageskarte vor Ort.
+            </p>
+          </div>
+
+          <figure class="dessert-frame">
+            <img
+              src="../images/restaurant-dessert.jpg"
+              alt="Warme Apfelküchle mit Puderzucker und Vanilleeis auf Keramikteller"
+              width="1200"
+              height="800"
+            />
+            <figcaption data-i18n="dessertCaption">Symbolbild · Süßer Abschluss mit Apfelküchle &amp; Vanilleeis</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="visit-section" id="besuch">
+        <div class="container visit-grid">
+          <div class="visit-card">
+            <p class="eyebrow" data-i18n="resEyebrow">Reservierung</p>
+            <h2 data-i18n="resTitle">Einen Tisch reservieren</h2>
+            <p data-i18n="resLead">
+              Reservierungen nimmt das Gasthaus direkt telefonisch oder per E-Mail entgegen. Diese Portfolio-Demo sendet keine Buchungsanfragen ab.
+            </p>
+            <div class="contact-rows">
+              <a class="contact-item" href="tel:+4976135697">
+                <span class="label" data-i18n="labelPhone">Telefon</span>
+                <strong>0761 35697</strong>
+              </a>
+              <a class="contact-item" href="mailto:rauhermann@arcor.de">
+                <span class="label" data-i18n="labelEmail">E-Mail</span>
+                <strong>rauhermann@arcor.de</strong>
+              </a>
+            </div>
+          </div>
+
+          <div class="visit-card visit-card-dark">
+            <p class="eyebrow eyebrow-light" data-i18n="addrEyebrow">Adresse &amp; Anfahrt</p>
+            <h2>Insel 4, Freiburg</h2>
+            <address class="visit-address">
+              Gasthaus zum Rauhen Mann<br />
+              Insel 4<br />
+              79098 Freiburg im Breisgau
+            </address>
+            <p class="hours-compact" data-i18n-html="hoursCompact">
+              Dienstag – Samstag: 12:00 – 22:00 Uhr (Küche bis 21:15)<br />
+              Sonntag: 12:00 – 17:00 Uhr (Küche bis 15:30)<br />
+              Montag: Ruhetag
+            </p>
+            <div class="visit-actions">
+              <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&query=Gasthaus+zum+Rauhen+Mann+Insel+4+79098+Freiburg+im+Breisgau" target="_blank" rel="noopener noreferrer" data-i18n="btnMaps">
+                Route auf Google Maps ↗
+              </a>
+              <a class="btn btn-ghost-light" href="https://www.rauher-mann.de/speisekarte/" target="_blank" rel="noopener noreferrer" data-i18n="btnOfficialMenu">
+                Offizielle Speisekarte ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <strong>Gasthaus zum Rauhen Mann · Insel 4, 79098 Freiburg im Breisgau</strong>
+        <p class="concept-note" data-i18n-html="footerNote">
+          Unabhängiges Portfolio-Konzept ohne geschäftliche Verbindung zum genannten Betrieb. Angaben aus öffentlich zugänglichen Quellen (<a href="https://www.rauher-mann.de/speisekarte/" target="_blank" rel="noopener noreferrer">rauher-mann.de/speisekarte</a>); Bilder sind generierte Symbolbilder.
+        </p>
+        <a class="back-link" href="../" data-i18n="backLink">← Zurück zur Portfolio-Übersicht</a>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+import { resolve } from 'node:path';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  base: './',
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'index.html'),
+        laundry: resolve(__dirname, 'express-waschcenter/index.html'),
+        restaurant: resolve(__dirname, 'rauher-mann/index.html'),
+        cinema: resolve(__dirname, 'theatiner-film/index.html'),
+        bar: resolve(__dirname, 'sonderbar/index.html'),
+        print: resolve(__dirname, 'copy-now/index.html'),
+      },
+    },
+  },
+});

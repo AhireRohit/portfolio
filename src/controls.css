@@ -1,0 +1,74 @@
+.pref-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.18rem 0.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--pref-border, currentColor);
+  background: var(--pref-bg, transparent);
+  line-height: 1;
+}
+
+.lang-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--pref-muted, currentColor);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.34rem 0.48rem;
+  min-width: 30px;
+  min-height: 28px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.lang-btn:hover {
+  color: var(--pref-ink, currentColor);
+}
+
+.lang-btn.is-active {
+  background: var(--pref-active-bg, currentColor);
+  color: var(--pref-active-ink, #fff);
+}
+
+.lang-sep {
+  font-size: 0.72rem;
+  opacity: 0.35;
+  user-select: none;
+}
+
+.theme-btn {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--pref-border, currentColor);
+  background: var(--pref-bg, transparent);
+  color: var(--pref-ink, currentColor);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.theme-btn:hover {
+  border-color: var(--pref-ink, currentColor);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-btn,
+  .theme-btn {
+    transition: none;
+  }
+}

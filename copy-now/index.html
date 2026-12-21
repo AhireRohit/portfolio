@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Copy now! Leipzig — Druckerei, Copyshop &amp; Abschlussarbeiten</title>
+    <meta
+      name="description"
+      content="Portfolio-Konzept für Copy now! in Leipzig: Lokaler Preisrechner für Druckprodukte, Bindungen und Großformate."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip">Zum Kalkulator springen</a>
+
+    <header class="print-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <span class="cmyk-dots" aria-hidden="true">
+            <span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span>
+          </span>
+          <span class="brand-name">COPY NOW!</span>
+          <span class="brand-loc">Leipzig</span>
+        </a>
+        <div class="header-right">
+          <nav class="nav" aria-label="Hauptnavigation" data-i18n-aria="navAria">
+            <a href="#kalkulator" data-i18n="navCalc">Kalkulator</a>
+            <a href="#leistungen" data-i18n="navServices">Leistungen</a>
+            <a href="#kontakt" data-i18n="navContact">Standort</a>
+            <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Copy+now+Mozartstra%C3%9Fe+6+04107+Leipzig" target="_blank" rel="noopener noreferrer" data-i18n="navDir">
+              Anfahrt ↗
+            </a>
+          </nav>
+          <div id="pref-controls"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="tag-strip">
+              <span class="tag tag-cyan" data-i18n="tag1">Gegenüber der UB Albertina</span>
+              <span class="tag tag-yellow" data-i18n="tag2">Sofort-Service</span>
+            </div>
+            <h1 data-i18n-html="heroTitle">Präziser Druck.<br />Ohne Umwege.</h1>
+            <p class="lead" data-i18n="heroLead">
+              Digitaldruck, Großformate bis DIN A0, Bindungen für Abschlussarbeiten, Scans und Visitenkarten direkt an der Mozartstraße in Leipzig.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-black" href="#kalkulator" data-i18n="ctaCalc">Richtpreis berechnen</a>
+              <a class="btn btn-outline" href="#kontakt" data-i18n="ctaContact">Öffnungszeiten &amp; Kontakt</a>
+            </div>
+          </div>
+
+          <figure class="hero-photo">
+            <img
+              src="../images/print-hero.jpg"
+              alt="Farbige Papiermuster, Druckfarbfächer und frisch gebundenes Notizbuch auf Studio-Tisch"
+              width="1200"
+              height="800"
+            />
+            <figcaption data-i18n="heroCaption">Symbolbild · Papier- und Farbvielfalt im Print-Studio</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="calc-section" id="kalkulator">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker" data-i18n="calcKicker">Lokale Berechnung · Keine Datenübertragung</p>
+              <h2 data-i18n="calcTitle">Angebot konfigurieren</h2>
+            </div>
+            <p class="note-pill" data-i18n-html="notePill">
+              <strong>Illustrative Beispielpreise:</strong> Alle Summen dienen der Orientierung im Browser und stellen kein verbindliches Angebot dar. Es werden keine Daten gesendet.
+            </p>
+          </div>
+
+          <div class="calc-layout">
+            <form class="calc-form" id="quote-form" novalidate onsubmit="return false;">
+              <fieldset class="field-group">
+                <legend data-i18n="f1Legend">1. Produkt</legend>
+                <div class="choice-grid" data-field="product">
+                  <button type="button" class="choice-btn is-selected" data-value="flyer" aria-pressed="true" data-i18n="pFlyer">Flyer / Infoblatt</button>
+                  <button type="button" class="choice-btn" data-value="poster" aria-pressed="false" data-i18n="pPoster">Poster / Plan</button>
+                  <button type="button" class="choice-btn" data-value="thesis" aria-pressed="false" data-i18n="pThesis">Abschlussarbeit</button>
+                  <button type="button" class="choice-btn" data-value="cards" aria-pressed="false" data-i18n="pCards">Visitenkarten</button>
+                </div>
+              </fieldset>
+
+              <fieldset class="field-group">
+                <legend data-i18n="f2Legend">2. Format</legend>
+                <div class="choice-grid" data-field="size">
+                  <button type="button" class="choice-btn" data-value="a5" aria-pressed="false">DIN A5</button>
+                  <button type="button" class="choice-btn is-selected" data-value="a4" aria-pressed="true">DIN A4</button>
+                  <button type="button" class="choice-btn" data-value="a3" aria-pressed="false">DIN A3</button>
+                  <button type="button" class="choice-btn" data-value="a1" aria-pressed="false">DIN A1</button>
+                </div>
+              </fieldset>
+
+              <fieldset class="field-group">
+                <legend data-i18n="f3Legend">3. Papier</legend>
+                <div class="choice-grid" data-field="paper">
+                  <button type="button" class="choice-btn is-selected" data-value="90" aria-pressed="true" data-i18n="pa90">90 g/m² Standard</button>
+                  <button type="button" class="choice-btn" data-value="120" aria-pressed="false" data-i18n="pa120">120 g/m² Satin</button>
+                  <button type="button" class="choice-btn" data-value="250" aria-pressed="false" data-i18n="pa250">250 g/m² Karton</button>
+                </div>
+              </fieldset>
+
+              <fieldset class="field-group">
+                <legend data-i18n="f4Legend">4. Veredelung / Bindung</legend>
+                <div class="choice-grid" data-field="finishing">
+                  <button type="button" class="choice-btn is-selected" data-value="none" aria-pressed="true" data-i18n="fiNone">Ohne</button>
+                  <button type="button" class="choice-btn" data-value="spiral" aria-pressed="false" data-i18n="fiSpiral">Spiralbindung</button>
+                  <button type="button" class="choice-btn" data-value="hardcover" aria-pressed="false" data-i18n="fiHard">Hardcover</button>
+                  <button type="button" class="choice-btn" data-value="laminate" aria-pressed="false" data-i18n="fiLam">Laminierung</button>
+                </div>
+              </fieldset>
+
+              <fieldset class="field-group">
+                <legend data-i18n="f5Legend">5. Auflage / Exemplare (1–250)</legend>
+                <div class="qty-row">
+                  <input id="qty-range" type="range" min="1" max="250" step="1" value="25" aria-label="Auflage wählen" data-i18n-aria="qtyRangeAria" />
+                  <div class="qty-display">
+                    <input id="qty-input" type="number" min="1" max="250" step="1" inputmode="numeric" value="25" aria-label="Auflage als ganze Zahl zwischen 1 und 250" data-i18n-aria="qtyInputAria" aria-describedby="qty-feedback" />
+                    <span data-i18n="unitLabel">Stk.</span>
+                  </div>
+                </div>
+                <p class="qty-feedback" id="qty-feedback" role="alert" aria-live="polite" hidden></p>
+              </fieldset>
+            </form>
+
+            <aside class="summary-card" aria-live="polite">
+              <div class="summary-top">
+                <span class="mono-label" data-i18n="sumTitle">ZUSAMMENFASSUNG</span>
+                <button type="button" class="reset-btn" id="reset-calc" data-i18n="btnReset">Zurücksetzen</button>
+              </div>
+              <dl class="summary-list" id="summary-list"></dl>
+              <div class="total-box" id="total-box">
+                <span class="total-label" data-i18n="totalLabel">Unverbindlicher Richtpreis (inkl. Beispiel-MwSt.)</span>
+                <strong class="total-value" id="total-price">0,00 €</strong>
+              </div>
+              <p class="summary-disclaimer" data-i18n-html="sumDisclaimer">
+                Reine Demo-Berechnung im Browser. Verbindliche Stückpreise für Großformat, Bindungen und Prägung erhalten Sie direkt vor Ort oder auf <a href="https://www.copy-now.de" target="_blank" rel="noopener noreferrer">copy-now.de ↗</a>.
+              </p>
+              <a class="btn btn-cyan" href="tel:+4934158153950" data-i18n="btnCall">Rückfragen: 0341 58153950</a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="services-section" id="leistungen">
+        <div class="container">
+          <p class="kicker" data-i18n="svcKicker">Verifiziertes Angebot</p>
+          <h2 data-i18n="svcTitle">Alles unter einem Dach</h2>
+          <div class="services-grid">
+            <article class="svc-card svc-c">
+              <h3 data-i18n="s1Title">Druck &amp; Kopie</h3>
+              <p data-i18n="s1Body">S/W- und Farbdruck von DIN A5 bis DIN A0 — für Handouts, Pläne, Flyer und Poster.</p>
+            </article>
+            <article class="svc-card svc-m">
+              <h3 data-i18n="s2Title">Abschlussarbeiten</h3>
+              <p data-i18n="s2Body">Sofort-Service ohne Anmeldung mit Spiral-, Softcover- und Hardcover-Bindung inkl. Prägung.</p>
+            </article>
+            <article class="svc-card svc-y">
+              <h3 data-i18n="s3Title">Scans &amp; Laminierung</h3>
+              <p data-i18n="s3Body">Digitalisierung und Schutzfolien bis Großformat (DIN A0) direkt am Tresen.</p>
+            </article>
+            <article class="svc-card svc-k">
+              <h3 data-i18n="s4Title">Büro &amp; Passbilder</h3>
+              <p data-i18n="s4Body">Visitenkarten, Stempel sowie biometrische Pass- und Bewerbungsfotos zum Sofort-Mitnehmen.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section" id="kontakt">
+        <div class="container contact-grid">
+          <div class="contact-card">
+            <p class="kicker" data-i18n="hoursKicker">Öffnungszeiten</p>
+            <h3 data-i18n="hoursTitle">Wann wir drucken</h3>
+            <ul class="hours">
+              <li><span data-i18n="hMonFri">Montag – Freitag</span><span class="mono">09:00 – 17:00</span></li>
+              <li><span data-i18n="hSat">Samstag</span><span class="mono">11:00 – 16:00</span></li>
+              <li><span data-i18n="hSun">Sonntag</span><span class="mono" data-i18n="closedWord">Geschlossen</span></li>
+            </ul>
+          </div>
+          <div class="contact-card contact-dark">
+            <p class="kicker kicker-light" data-i18n="addrKicker">Adresse</p>
+            <h3>Copy now! (Raimar Nowak)</h3>
+            <address>
+              Mozartstraße 6<br />
+              (Eingang: Ferdinand-Rhode-Straße 7)<br />
+              04107 Leipzig
+            </address>
+            <div class="contact-meta">
+              <a href="tel:+4934158153950">0341 58153950</a>
+              <a href="mailto:info@copy-now.de">info@copy-now.de</a>
+            </div>
+            <a class="btn btn-yellow" href="https://www.google.com/maps/search/?api=1&query=Copy+now+Mozartstra%C3%9Fe+6+04107+Leipzig" target="_blank" rel="noopener noreferrer" data-i18n="btnMaps">
+              Route auf Google Maps ↗
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="print-footer">
+      <div class="container footer-inner">
+        <strong>Copy now! · Mozartstraße 6, 04107 Leipzig</strong>
+        <p class="concept-note" data-i18n-html="footerNote">
+          Unabhängiges Portfolio-Konzept ohne geschäftliche Verbindung zum genannten Copyshop. Der Preisrechner nutzt illustrative Beispielwerte und übermittelt keine Daten. Offizielle Website: <a href="https://www.copy-now.de" target="_blank" rel="noopener noreferrer">copy-now.de</a>.
+        </p>
+        <a class="back-link" href="../" data-i18n="backLink">← Zurück zur Portfolio-Übersicht</a>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

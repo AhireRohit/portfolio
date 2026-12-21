@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SonderBar Dresden — Cocktails, Whisky &amp; Bar-Kultur</title>
+    <meta
+      name="description"
+      content="Portfolio-Konzept für die SonderBar in Dresden: Interaktive Getränke-Beispielkarte, Tastings und klare Öffnungszeiten."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip">Zur Getränkekarte springen</a>
+
+    <header class="bar-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-main">SonderBar</span>
+          <span class="brand-city">Dresden · Plauen</span>
+        </a>
+        <div class="header-right">
+          <nav class="nav" aria-label="Hauptnavigation" data-i18n-aria="navAria">
+            <a href="#karte" data-i18n="navMenu">Barkarte</a>
+            <a href="#akademie" data-i18n="navTastings">Tastings</a>
+            <a href="#zeiten" data-i18n="navHours">Öffnungszeiten &amp; Anfahrt</a>
+            <a class="directions-chip" href="https://www.google.com/maps/search/?api=1&query=SonderBar+W%C3%BCrzburger+Str.+40+01187+Dresden" target="_blank" rel="noopener noreferrer" data-i18n="navDir">
+              Anfahrt ↗
+            </a>
+          </nav>
+          <div id="pref-controls"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Würzburger Straße 40 · Dresden</p>
+            <h1 data-i18n-html="heroTitle">Späte Stunden, <em>präzise</em> Gläser.</h1>
+            <p class="lead" data-i18n="heroLead">
+              Eine unabhängige Dresdner Cocktail-Institution bekannt für eine außergewöhnlich große Auswahl an Drinks, über 100 Whiskys und eigene Spirituosen-Tastings.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-gold" href="#karte" data-i18n="ctaMenu">Beispielkarte entdecken</a>
+              <a class="btn btn-ghost" href="#zeiten" data-i18n="ctaHours">Öffnungszeiten &amp; Weg</a>
+            </div>
+            <div class="hours-inline" data-i18n-html="heroHours">
+              <span>Mo–Do 18:00–00:00</span>
+              <span aria-hidden="true">·</span>
+              <span>Fr–Sa 18:00–02:00</span>
+              <span aria-hidden="true">·</span>
+              <span>So geschlossen</span>
+            </div>
+          </div>
+
+          <figure class="hero-image">
+            <img
+              src="../images/bar-hero.jpg"
+              alt="Kristallglas mit bernsteinfarbenem Cocktail und Orangenzeste auf dunklem Holztresen"
+              width="1200"
+              height="800"
+            />
+            <figcaption data-i18n="heroCaption">Symbolbild · Cocktailkultur bei warmem Barlicht</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="menu-section" id="karte">
+        <div class="container">
+          <div class="menu-head">
+            <div>
+              <p class="eyebrow" data-i18n="menuEyebrow">Interaktive Auswahl</p>
+              <h2 data-i18n="menuTitle">Beispiel-Barkarte</h2>
+            </div>
+            <p class="sample-note" data-i18n-html="sampleNote">
+              Hinweis: Die SonderBar führt eine sehr umfangreiche Karte vor Ort. Diese interaktive Auswahl zeigt eine <strong>Beispielkarte (Musterdaten &amp; Richtpreise)</strong> zur Demonstration der Filterfunktion.
+            </p>
+          </div>
+
+          <div class="controls">
+            <div class="cat-tabs" role="tablist" aria-label="Getränkekategorien" data-i18n-aria="catAria">
+              <button class="cat-btn is-active" role="tab" aria-selected="true" data-cat="alle" type="button" data-i18n="cAll">Alle</button>
+              <button class="cat-btn" role="tab" aria-selected="false" data-cat="signature" type="button" data-i18n="cSig">Signature</button>
+              <button class="cat-btn" role="tab" aria-selected="false" data-cat="klassiker" type="button" data-i18n="cClassic">Klassiker</button>
+              <button class="cat-btn" role="tab" aria-selected="false" data-cat="whisky" type="button" data-i18n="cWhisky">Whisky-Auswahl</button>
+              <button class="cat-btn" role="tab" aria-selected="false" data-cat="alkoholfrei" type="button" data-i18n="cZero">Alkoholfrei</button>
+            </div>
+
+            <div class="flavor-row" role="group" aria-label="Nach Geschmacksprofil filtern" data-i18n-aria="flavorAria">
+              <span class="flavor-label" data-i18n="flavorLabel">Profil:</span>
+              <button class="flavor-pill is-active" data-flavor="alle" type="button" aria-pressed="true" data-i18n="flAll">Alle</button>
+              <button class="flavor-pill" data-flavor="herb" type="button" aria-pressed="false" data-i18n="flHerb">Herb</button>
+              <button class="flavor-pill" data-flavor="frisch" type="button" aria-pressed="false" data-i18n="flFrisch">Frisch</button>
+              <button class="flavor-pill" data-flavor="rauchig" type="button" aria-pressed="false" data-i18n="flRauchig">Rauchig</button>
+              <button class="flavor-pill" data-flavor="fruchtig" type="button" aria-pressed="false" data-i18n="flFruchtig">Fruchtig</button>
+            </div>
+          </div>
+
+          <div class="drinks-grid" id="drinks-grid" aria-live="polite"></div>
+          <p class="empty-state" id="empty-state" hidden data-i18n="emptyState">
+            Keine Drinks in dieser Kombination — wählen Sie ein anderes Geschmacksprofil.
+          </p>
+        </div>
+      </section>
+
+      <section class="academy-section" id="akademie">
+        <div class="container academy-box">
+          <div>
+            <p class="eyebrow" data-i18n="acadEyebrow">Wissen im Glas</p>
+            <h2 data-i18n="acadTitle">Tastings &amp; Cocktailkurse</h2>
+            <p data-i18n="acadBody">
+              Laut öffentlichen Angaben veranstaltet die SonderBar regelmäßig Whisky- und Spirituosen-Tastings sowie praxisnahe Cocktailkurse (SonderBar Akademie). Aktuelle Termine finden Sie auf der offiziellen Website.
+            </p>
+          </div>
+          <a class="btn btn-gold" href="https://www.sonderbar.de" target="_blank" rel="noopener noreferrer" data-i18n="acadBtn">
+            Zu sonderbar.de ↗
+          </a>
+        </div>
+      </section>
+
+      <section class="visit-section" id="zeiten">
+        <div class="container visit-grid">
+          <div class="panel">
+            <p class="eyebrow" data-i18n="hoursEyebrow">Öffnungszeiten</p>
+            <h2 data-i18n="hoursTitle">Ab 18:00 Uhr</h2>
+            <ul class="hours-list">
+              <li><span data-i18n="hMonThu">Montag – Donnerstag</span><span class="gold">18:00 – 00:00</span></li>
+              <li><span data-i18n="hFriSat">Freitag &amp; Samstag</span><span class="gold">18:00 – 02:00</span></li>
+              <li><span data-i18n="hSun">Sonntag</span><span data-i18n="closedWord">Geschlossen</span></li>
+            </ul>
+            <p class="small-note" data-i18n="hoursNote">Angaben gemäß offizieller Website (sonderbar.de).</p>
+          </div>
+
+          <div class="panel">
+            <p class="eyebrow" data-i18n="dirEyebrow">Anfahrt &amp; Kontakt</p>
+            <h2>Würzburger Str. 40</h2>
+            <address>
+              SonderBar Dresden<br />
+              Würzburger Str. 40<br />
+              01187 Dresden
+            </address>
+            <div class="contact-links">
+              <a href="tel:+493514719595">+49 351 471 95 95</a>
+              <a href="mailto:info@sonderbar.de">info@sonderbar.de</a>
+            </div>
+            <div class="panel-actions">
+              <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=SonderBar+W%C3%BCrzburger+Str.+40+01187+Dresden" target="_blank" rel="noopener noreferrer" data-i18n="btnMaps">
+                Route auf Google Maps ↗
+              </a>
+              <a class="btn btn-ghost" href="https://www.sonderbar.de" target="_blank" rel="noopener noreferrer" data-i18n="btnWeb">
+                Website ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bar-footer">
+      <div class="container footer-inner">
+        <strong>SonderBar · Würzburger Str. 40, 01187 Dresden</strong>
+        <p class="concept-note" data-i18n-html="footerNote">
+          Unabhängiges Portfolio-Konzept ohne geschäftliche Verbindung zur genannten Bar. Die angezeigten Drinks und Preise sind fiktive Musterdaten. Offizielle Website: <a href="https://www.sonderbar.de" target="_blank" rel="noopener noreferrer">sonderbar.de</a>.
+        </p>
+        <a class="back-link" href="../" data-i18n="backLink">← Zurück zur Portfolio-Übersicht</a>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
