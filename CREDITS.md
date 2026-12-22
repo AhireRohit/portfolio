@@ -35,6 +35,10 @@ No photos, logos, or layouts were copied from Google Maps or from the businesses
 | `public/images/gym-training.jpg` | Athlete barbell training in dark gym | Free Unsplash License — photo by @VisualsByRoyalZ (`images.unsplash.com/photo-1605296867724-fa87a8ef53fd`) |
 | `public/images/event-hero.jpg` | Candlelit reception dinner table | Free Unsplash License — photo by Taylor Gray (`images.unsplash.com/photo-1647296020397-8ef9f36afe99`) |
 | `public/images/event-detail.jpg` | Decorated candlelit event table detail | Free Unsplash License — photo by Tómas Rekstad (`images.unsplash.com/photo-1758705477576-8783430d55b6`) |
+| `public/images/bakery-hero.jpg` | Crusty artisan baguettes and loaves | Free Unsplash License (`images.unsplash.com/photo-1568471173242-461f0a730452`) |
+| `public/images/bakery-detail.jpg` | Hands holding sourdough bread | Free Unsplash License (`images.unsplash.com/photo-1567042661848-7161ce446f85`) |
+| `public/images/pizza-hero.jpg` | Wood-fired Neapolitan pizza with mozzarella & basil | Free Unsplash License (`images.unsplash.com/photo-1751200884901-c1c6f43ae1d6`) |
+| `public/images/kiosk-hero.jpg` | Neighborhood corner shop lit up at night | Free Unsplash License — photo by Danny Greenberg (`images.unsplash.com/photo-1737315135874-574867d0f6c5`) |
 
 ## Typography
 

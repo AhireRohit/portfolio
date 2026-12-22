@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FORNO ROSSO: Neapolitanische Pizza aus dem Holzofen</title>
+    <meta name="description" content="Portfolio-Konzept für eine Pizzeria mit Speisekarten-Filter und interaktivem Pizza-Konfigurator." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip">Zur Speisekarte springen</a>
+
+    <header class="pz-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-name">FORNO ROSSO</span>
+          <span class="brand-sub" data-i18n="brandSub">Pizza Napoletana</span>
+        </a>
+        <div class="header-right">
+          <nav class="nav" aria-label="Hauptnavigation" data-i18n-aria="navAria">
+            <a href="#karte" data-i18n="navMenu">Pizza-Karte</a>
+            <a href="#builder" data-i18n="navBuilder">Selbst belegen</a>
+          </nav>
+          <div id="pref-controls"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i18n="heroEyebrow">Konzept-Demo · Holzofen-Pizzeria</p>
+            <h1 data-i18n="heroTitle">48 Stunden Teig. 90 Sekunden Feuer.</h1>
+            <p class="lead" data-i18n="heroLead">
+              Luftiger Rand, fruchtige San-Marzano-Tomaten, frischer Basilikum und Büffelmozzarella — gebacken bei 450 °C im Kuppelofen.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-red" href="#karte" data-i18n="ctaMenu">Pizza-Karte ansehen</a>
+              <a class="btn btn-outline" href="#builder" data-i18n="ctaBuilder">Eigene Pizza testen</a>
+            </div>
+          </div>
+          <figure class="hero-frame">
+            <img src="../images/pizza-hero.jpg" alt="Frisch gebackene neapolitanische Pizza Margherita mit Mozzarella und Basilikum" width="1200" height="800" />
+            <figcaption data-i18n="heroCaption">Foto: Unsplash (kostenlose Lizenz)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="menu-section" id="karte">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-i18n="menuEyebrow">Musterkarte</p>
+              <h2 data-i18n="menuTitle">Aus dem Steinofen</h2>
+            </div>
+            <div class="filter-bar" role="group" aria-label="Pizzen filtern" data-i18n-aria="filterAria">
+              <button type="button" class="filter-btn is-active" data-cat="alle" aria-pressed="true" data-i18n="fAll">Alle</button>
+              <button type="button" class="filter-btn" data-cat="classiche" aria-pressed="false" data-i18n="fClass">Classiche</button>
+              <button type="button" class="filter-btn" data-cat="bianca" aria-pressed="false" data-i18n="fBianca">Bianca</button>
+              <button type="button" class="filter-btn" data-cat="vegi" aria-pressed="false" data-i18n="fVegi">Vegetarisch</button>
+              <button type="button" class="filter-btn" data-cat="dolci" aria-pressed="false" data-i18n="fDolci">Dolci</button>
+            </div>
+          </div>
+          <div class="pizza-grid" id="pizza-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="builder-section" id="builder">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-i18n="bEyebrow">Lokale Vorschau · Beispielpreise</p>
+              <h2 data-i18n="bTitle">Pizza-Konfigurator</h2>
+            </div>
+            <p class="section-note" data-i18n="bNote">Reine Browser-Demo ohne Bestellung oder Zahlung.</p>
+          </div>
+
+          <div class="builder-grid">
+            <div class="builder-controls">
+              <fieldset>
+                <legend data-i18n="lBase">1. Basis wählen</legend>
+                <div class="choice-row" id="base-row">
+                  <button type="button" class="choice-btn is-selected" data-base="rossa" aria-pressed="true">Rossa (Tomate)</button>
+                  <button type="button" class="choice-btn" data-base="bianca" aria-pressed="false">Bianca (Ricotta)</button>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend data-i18n="lToppings">2. Beläge ergänzen</legend>
+                <div class="topping-grid">
+                  <label><input type="checkbox" value="bufala" checked /> <span>Mozzarella di Bufala (+2,50 €)</span></label>
+                  <label><input type="checkbox" value="basil" checked /> <span>Frischer Basilikum (+0,80 €)</span></label>
+                  <label><input type="checkbox" value="salami" /> <span>Salami Napoletana (+2,80 €)</span></label>
+                  <label><input type="checkbox" value="truffle" /> <span>Trüffelcreme (+3,50 €)</span></label>
+                  <label><input type="checkbox" value="olives" /> <span>Taggiasca-Oliven (+1,90 €)</span></label>
+                  <label><input type="checkbox" value="chili" /> <span>Chili-Honig (+1,50 €)</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <aside class="builder-summary" aria-live="polite">
+              <span class="sum-label" data-i18n="sumLabel">Beispielpreis</span>
+              <strong class="sum-price" id="pizza-price">12,20 €</strong>
+              <p id="pizza-desc"></p>
+              <small data-i18n="demoNote">Eigenständiges Portfolio-Konzept ohne realen Geschäftsbetrieb.</small>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pz-footer">
+      <div class="container footer-inner">
+        <strong>FORNO ROSSO · Portfolio-Konzept (Musterdaten)</strong>
+        <a href="../" data-i18n="backLink">← Zurück zum Portfolio</a>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

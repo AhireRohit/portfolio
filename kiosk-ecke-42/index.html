@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KIOSK ECKE 42: Späti, Getränke &amp; Paketshop</title>
+    <meta name="description" content="Portfolio-Konzept für einen urbanen Kiosk / Späti mit Live-Öffnungsstatus, Regalfilter und Paketservice-Übersicht." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip">Zum Sortiment springen</a>
+
+    <header class="ks-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark">ECKE 42</span>
+          <span class="brand-sub" data-i18n="brandSub">Kiosk &amp; Paketshop</span>
+        </a>
+        <div class="header-right">
+          <nav class="nav" aria-label="Hauptnavigation" data-i18n-aria="navAria">
+            <a href="#regal" data-i18n="navShelf">Sortiment</a>
+            <a href="#services" data-i18n="navServices">Paket &amp; Service</a>
+          </nav>
+          <div id="pref-controls"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="status-pill" id="kiosk-status" aria-live="polite"></p>
+            <h1 data-i18n="heroTitle">Alles für den schnellen Halt an der Ecke.</h1>
+            <p class="lead" data-i18n="heroLead">
+              Kühle Getränke, Snacks, Kaffee to go, Zeitschriften und unkomplizierte Paketannahme — täglich bis spät abends geöffnet.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-yellow" href="#regal" data-i18n="ctaShelf">Ins Regal schauen</a>
+              <a class="btn btn-outline" href="#services" data-i18n="ctaServices">Paketdienste prüfen</a>
+            </div>
+            <p class="hours-line" data-i18n="hoursLine">Musterzeiten: Täglich 07:00 – 23:00 Uhr</p>
+          </div>
+          <figure class="hero-frame">
+            <img src="../images/kiosk-hero.jpg" alt="Beleuchteter Nachbarschaftskiosk bei Nacht" width="1200" height="800" />
+            <figcaption data-i18n="heroCaption">Foto: Danny Greenberg / Unsplash (kostenlose Lizenz)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="shelf-section" id="regal">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-i18n="shelfEyebrow">Muster-Sortiment</p>
+              <h2 data-i18n="shelfTitle">Kategorien im Kiosk</h2>
+            </div>
+            <div class="filter-bar" role="group" aria-label="Kategorien filtern" data-i18n-aria="filterAria">
+              <button type="button" class="filter-btn is-active" data-cat="alle" aria-pressed="true" data-i18n="fAll">Alle</button>
+              <button type="button" class="filter-btn" data-cat="drinks" aria-pressed="false" data-i18n="fDrinks">Getränke</button>
+              <button type="button" class="filter-btn" data-cat="snacks" aria-pressed="false" data-i18n="fSnacks">Snacks</button>
+              <button type="button" class="filter-btn" data-cat="kaffee" aria-pressed="false" data-i18n="fCoffee">Kaffee</button>
+            </div>
+          </div>
+          <div class="shelf-grid" id="shelf-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="services-section" id="services">
+        <div class="container">
+          <p class="eyebrow" data-i18n="svcEyebrow">Beispiel-Services</p>
+          <h2 data-i18n="svcTitle">Paketshop &amp; Alltagshilfe</h2>
+          <div class="svc-grid">
+            <article class="svc-card"><strong>DHL / Hermes / DPD</strong><p data-i18n="s1">Annahme &amp; Abholung kleiner bis mittlerer Pakete (Musterangabe).</p></article>
+            <article class="svc-card"><strong data-i18n="s2t">Kartenzahlung</strong><p data-i18n="s2">EC-Karte, Visa, Mastercard und kontaktloses Zahlen ab 1 €.</p></article>
+            <article class="svc-card"><strong data-i18n="s3t">Druck &amp; Scan</strong><p data-i18n="s3">Retourenlabel schnell in S/W ausdrucken (Beispielservice).</p></article>
+          </div>
+          <p class="demo-note" data-i18n="demoNote">Hinweis: Eigenständiges Portfolio-Konzept ohne realen Geschäftsbetrieb. Alle Angaben sind Musterdaten.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ks-footer">
+      <div class="container footer-inner">
+        <strong>KIOSK ECKE 42 · Portfolio-Konzept (Musterdaten)</strong>
+        <a href="../" data-i18n="backLink">← Zurück zum Portfolio</a>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

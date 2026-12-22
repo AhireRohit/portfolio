@@ -402,7 +402,7 @@ export default function App() {
                   onClick={() => scrollTo('#work')}
                   cursorLabel="WORK"
                 >
-                  {isDe ? 'Sieben Konzepte ansehen' : 'Explore seven concepts'}
+                  {isDe ? 'Zehn Konzepte ansehen' : 'Explore ten concepts'}
                 </MagneticButton>
               </div>
             </motion.div>
@@ -427,13 +427,13 @@ export default function App() {
             <div>
               <p className="section-label">{isDe ? 'Konzept-Demonstrationen' : 'Concept demonstrations'}</p>
               <h2>
-                {isDe ? 'Sieben eigenständige Branchen-Konzepte' : 'Seven distinct interactive concepts'}
+                {isDe ? 'Zehn eigenständige Branchen-Konzepte' : 'Ten distinct interactive concepts'}
               </h2>
             </div>
             <p className="h-sub">
               {isDe
                 ? 'Alle Demos sind eigenständige Konzept-Demonstrationen ohne Auftraggeber-Verbindung. Vertikal scrollen gleitet horizontal durch die Projekte.'
-                : 'Every piece below is a labeled concept demonstration rather than a real client contract. Scroll vertically to move horizontally across all seven demos.'}
+                : 'Every piece below is a labeled concept demonstration rather than a real client contract. Scroll vertically to move horizontally across all ten demos.'}
             </p>
           </div>
 

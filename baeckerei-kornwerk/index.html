@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bäckerei Kornwerk: Sauerteig &amp; Handwerksbäckerei</title>
+    <meta name="description" content="Portfolio-Konzept für eine handwerkliche Sauerteig-Bäckerei mit Sortimentsfilter und Ofen-Zeitplan." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip">Zum Sortiment springen</a>
+
+    <header class="bk-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-name">Bäckerei Kornwerk</span>
+          <span class="brand-sub" data-i18n="brandSub">Sauerteig &amp; Backstube</span>
+        </a>
+        <div class="header-right">
+          <nav class="nav" aria-label="Hauptnavigation" data-i18n-aria="navAria">
+            <a href="#sortiment" data-i18n="navMenu">Sortiment</a>
+            <a href="#ofenplan" data-i18n="navOven">Ofen-Zeitplan</a>
+            <a href="#backstube" data-i18n="navCraft">Handwerk</a>
+          </nav>
+          <div id="pref-controls"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i18n="heroEyebrow">Konzept-Demo · Handwerksbäckerei</p>
+            <h1 data-i18n="heroTitle">Lange Teigführung, warme Kruste.</h1>
+            <p class="lead" data-i18n="heroLead">
+              Täglich frisch gebackenes Natursauerteig-Brot, knusprige Baguettes und ehrliches Feingebäck aus regionalem Getreide.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#sortiment" data-i18n="ctaMenu">Sortiment ansehen</a>
+              <a class="btn btn-outline" href="#ofenplan" data-i18n="ctaOven">Wann kommt es aus dem Ofen?</a>
+            </div>
+          </div>
+          <figure class="hero-frame">
+            <img src="../images/bakery-hero.jpg" alt="Frisch gebackene goldbraune Baguettes und Sauerteigbrote in einer Bäckerei" width="1200" height="800" />
+            <figcaption data-i18n="heroCaption">Foto: Unsplash (kostenlose Lizenz)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="menu-section" id="sortiment">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-i18n="menuEyebrow">Muster-Auslage</p>
+              <h2 data-i18n="menuTitle">Tagesfrisch aus dem Ofen</h2>
+            </div>
+            <div class="filter-bar" role="group" aria-label="Sortiment filtern" data-i18n-aria="filterAria">
+              <button type="button" class="filter-btn is-active" data-cat="alle" aria-pressed="true" data-i18n="fAll">Alle</button>
+              <button type="button" class="filter-btn" data-cat="sauerteig" aria-pressed="false" data-i18n="fBread">Sauerteig</button>
+              <button type="button" class="filter-btn" data-cat="broetchen" aria-pressed="false" data-i18n="fRolls">Brötchen</button>
+              <button type="button" class="filter-btn" data-cat="feingebaeck" aria-pressed="false" data-i18n="fPastry">Feingebäck</button>
+              <button type="button" class="filter-btn" data-cat="kaffee" aria-pressed="false" data-i18n="fCoffee">Kaffee</button>
+            </div>
+          </div>
+          <div class="item-grid" id="item-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="oven-section" id="ofenplan">
+        <div class="container">
+          <p class="eyebrow" data-i18n="ovenEyebrow">Beispiel-Backplan</p>
+          <h2 data-i18n="ovenTitle">Ofen-Zeitplan</h2>
+          <p class="section-note" data-i18n="ovenNote">Alle Zeiten und Preise sind Musterdaten zur Veranschaulichung der Oberfläche.</p>
+          <ol class="oven-list">
+            <li><span class="time">06:30</span><strong data-i18n="o1">Brötchen &amp; Laugengebäck</strong><span class="tag" data-i18n="oWarm">Erster Schuss</span></li>
+            <li><span class="time">07:45</span><strong data-i18n="o2">Croissants &amp; Franzbrötchen</strong><span class="tag" data-i18n="oButter">Buttrig &amp; warm</span></li>
+            <li><span class="time">09:30</span><strong data-i18n="o3">Bauernlaib &amp; Dinkel-Sauerteig</strong><span class="tag" data-i18n="oLong">36 Std. Gare</span></li>
+            <li><span class="time">12:00</span><strong data-i18n="o4">Traditions-Baguette &amp; Focaccia</strong><span class="tag" data-i18n="oNoon">Mittagsofen</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="craft-section" id="backstube">
+        <div class="container craft-grid">
+          <figure class="craft-frame">
+            <img src="../images/bakery-detail.jpg" alt="Hände halten frisch gebackenes Sauerteigbrot" width="1200" height="800" />
+            <figcaption data-i18n="craftCaption">Foto: Unsplash (kostenlose Lizenz)</figcaption>
+          </figure>
+          <div class="craft-copy">
+            <p class="eyebrow" data-i18n="craftEyebrow">Ohne Backmischungen</p>
+            <h2 data-i18n="craftTitle">Drei Zutaten, viel Geduld.</h2>
+            <p data-i18n="craftBody">
+              Mehl, Wasser, Meersalz und Zeit — mehr braucht ein gutes Brot nicht. Dieses Konzept zeigt, wie eine lokale Bäckerei ihr Sortiment, Backzeiten und Allergenhinweise ruhig und klar präsentiert.
+            </p>
+            <p class="demo-note" data-i18n="demoNote">
+              Hinweis: Eigenständiges Portfolio-Konzept ohne realen Geschäftsbetrieb. Keine Vorbestellung oder Zahlung aktiv.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bk-footer">
+      <div class="container footer-inner">
+        <strong>Bäckerei Kornwerk · Portfolio-Konzept (Musterdaten)</strong>
+        <a href="../" data-i18n="backLink">← Zurück zum Portfolio</a>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

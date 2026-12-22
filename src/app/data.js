@@ -209,6 +209,96 @@ export const PROJECTS = [
       de: 'Live-Budgetrechner aus Format, Gäste-Regler (20–300) und Modulen plus filterbare Stilkarten.',
     },
   },
+  {
+    id: 'baeckerei-kornwerk',
+    index: '08',
+    type: 'web',
+    name: 'Bäckerei Kornwerk',
+    city: 'Concept Demo',
+    address: 'Portfolio Concept · Sample Data',
+    href: './baeckerei-kornwerk/',
+    accent: '#E0A653',
+    desktopImg: './screenshots/baeckerei-kornwerk-desktop.png',
+    mobileImg: './screenshots/baeckerei-kornwerk-mobile.png',
+    category: { en: 'Artisan Bakery · Concept Demo', de: 'Handwerksbäckerei · Konzept' },
+    tagline: {
+      en: 'Warm sourdough bakery with daily menu filters and oven batch schedule.',
+      de: 'Sauerteig-Bäckerei mit Sortimentsfilter und klarem Ofen-Zeitplan.',
+    },
+    stack: ['Bake Schedule', 'Menu Filter', 'Fraunces Serif', 'Free Unsplash Photos'],
+    need: {
+      en: 'Neighborhood customers want to know what loaves are baking and when warm bread leaves the oven.',
+      de: 'Stammkunden wollen wissen, welche Brote gerade gebacken werden und wann es warm aus dem Ofen kommt.',
+    },
+    design: {
+      en: 'Warm flour-ivory palette with baked-crust brown, wheat ochre accents, and editorial Fraunces serif typography.',
+      de: 'Warmes Mehl-Elfenbein mit Krustenbraun, Ocker-Akzenten und Fraunces-Serifen.',
+    },
+    interaction: {
+      en: 'Filterable daily counter (Sourdough / Rolls / Pastries / Coffee) paired with a structured oven-batch schedule.',
+      de: 'Filterbare Auslage (Sauerteig / Brötchen / Feingebäck / Kaffee) plus übersichtlicher Ofen-Zeitplan.',
+    },
+  },
+  {
+    id: 'forno-rosso',
+    index: '09',
+    type: 'web',
+    name: 'FORNO ROSSO',
+    city: 'Concept Demo',
+    address: 'Portfolio Concept · Sample Data',
+    href: './forno-rosso/',
+    accent: '#E85549',
+    desktopImg: './screenshots/forno-rosso-desktop.png',
+    mobileImg: './screenshots/forno-rosso-mobile.png',
+    category: { en: 'Pizzeria · Concept Demo', de: 'Pizzeria · Konzept' },
+    tagline: {
+      en: 'Wood-fired Neapolitan pizzeria with live pizza configurator.',
+      de: 'Holzofen-Pizzeria mit filterbarer Karte und Pizza-Konfigurator.',
+    },
+    stack: ['Pizza Builder', 'Menu Filter', 'Playfair Display', 'Free Unsplash Photo'],
+    need: {
+      en: 'Hungry guests want to browse classics fast and preview custom toppings with clear pricing before visiting.',
+      de: 'Gäste wollen Klassiker schnell finden und Wunschbeläge samt Beispielpreis vorab testen.',
+    },
+    design: {
+      en: 'Trattoria cream, San Marzano tomato red, basil green, and crisp serif display headings.',
+      de: 'Trattoria-Creme, Tomatenrot, Basilikumgrün und klassische Serifentypografie.',
+    },
+    interaction: {
+      en: 'Filterable pizza categories plus an interactive base & toppings configurator with live sample pricing.',
+      de: 'Filterbare Pizza-Kategorien plus interaktiver Basis- und Belag-Konfigurator mit Live-Beispielpreis.',
+    },
+  },
+  {
+    id: 'kiosk-ecke-42',
+    index: '10',
+    type: 'web',
+    name: 'KIOSK ECKE 42',
+    city: 'Concept Demo',
+    address: 'Portfolio Concept · Sample Data',
+    href: './kiosk-ecke-42/',
+    accent: '#FFD23F',
+    desktopImg: './screenshots/kiosk-ecke-42-desktop.png',
+    mobileImg: './screenshots/kiosk-ecke-42-mobile.png',
+    category: { en: 'Corner Kiosk · Concept Demo', de: 'Kiosk & Späti · Konzept' },
+    tagline: {
+      en: 'Urban corner kiosk & parcel hub with live status and quick shelf filter.',
+      de: 'Nachbarschaftskiosk & Paketshop mit Live-Status und Regalfilter.',
+    },
+    stack: ['Live Status', 'Shelf Filter', 'Space Grotesk', 'Free Unsplash Photo'],
+    need: {
+      en: 'Passersby need instant answers: are they open right now, which parcel carriers are supported, and what is in stock.',
+      de: 'Laufkundschaft braucht sofortige Infos: geöffnet, welche Paketdienste angenommen werden und was im Regal steht.',
+    },
+    design: {
+      en: 'Bold urban cobalt blue, kiosk yellow, crisp 2px ink borders, and monospace utility accents.',
+      de: 'Kräftiges Kobaltblau, Kiosk-Gelb, klare 2px-Konturen und prägnante Monospace-Details.',
+    },
+    interaction: {
+      en: 'Timezone-aware open/closed badge (07:00–23:00 sample) and instant shelf category filter.',
+      de: 'Zeitzonenbasierter Status (07:00–23:00 Muster) und direkter Kategorie-Filter.',
+    },
+  },
 ];
 
 export const LAB_NODES = [
