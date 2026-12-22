@@ -109,3 +109,6 @@ legend { padding-inline: 8px; font-weight: 700; font-size: 14px; }
 
 @media (max-width: 900px) { .hero-grid, .pizza-grid, .builder-grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .container { width: calc(100% - 24px); } .header-right { width: 100%; justify-content: space-between; } .topping-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

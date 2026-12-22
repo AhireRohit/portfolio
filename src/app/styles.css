@@ -858,23 +858,68 @@ h2 {
   font-weight: 600;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .cine-nav { display: none; }
   .horizontal-section { min-height: auto; padding-block: 64px; }
-  .h-track-viewport { overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
-  .project-card-3d { scroll-snap-align: center; }
+  .h-track-viewport {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 16px;
+    scroll-snap-type: x mandatory;
+  }
+  .h-track { padding-inline: clamp(16px, 4vw, 32px); }
+  .project-card-3d { width: clamp(290px, 46vw, 420px); scroll-snap-align: center; }
   .services-showcase, .neural-lab, .modal-stage, .mock-ecom { grid-template-columns: 1fr; }
   .lab-graph { min-height: 292px; }
   .lab-node { min-width: 120px; padding: 8px 12px; }
   .custom-cursor { display: none; }
 }
 
+@media (max-width: 768px) {
+  .project-card-3d { width: min(82vw, 380px); }
+  .mock-biz-grid { grid-template-columns: 1fr; }
+  .modal-shell { max-height: 94svh; }
+  .modal-stage { padding: 16px; gap: 20px; }
+  .modal-mobile { width: 72px; }
+}
+
 @media (max-width: 600px) {
-  .hero-headline { font-size: clamp(32px, 10vw, 48px); }
+  .cine-header { height: 64px; padding-inline: 16px; }
+  .hero-stage { padding: 84px 16px 40px; min-height: auto; }
+  .hero-headline { font-size: clamp(30px, 9.6vw, 46px); }
   .hl-indent { padding-left: 0; }
-  .project-card-3d { width: 84vw; }
+  .hero-ctas { width: 100%; }
+  .hero-ctas .btn-primary-cine,
+  .hero-ctas .btn-ghost-cine { width: 100%; justify-content: center; }
+  .project-card-3d { width: 86%; min-width: 280px; max-width: 360px; }
+  .lab-graph {
+    min-height: auto;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .lab-lines { display: none; }
+  .lab-core {
+    position: static;
+    transform: none;
+    grid-column: 1 / -1;
+    margin: 0 auto 4px;
+    width: 72px;
+    height: 72px;
+  }
+  .lab-node {
+    position: static;
+    transform: none;
+    min-width: 0;
+    width: 100%;
+  }
   .mock-table-row { grid-template-columns: 64px 1fr 80px; }
   .mock-table-row .mock-status { display: none; }
+  .contact-btn-row { width: 100%; }
+  .contact-btn-row .btn-primary-cine,
+  .contact-btn-row .btn-ghost-cine { width: 100%; justify-content: center; }
+  .cine-footer { padding: 20px 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

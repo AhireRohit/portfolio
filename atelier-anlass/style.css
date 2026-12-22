@@ -37,8 +37,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.6; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.6; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--gold); }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }

@@ -161,7 +161,7 @@ export default function App() {
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
-      mm.add('(min-width: 960px)', () => {
+      mm.add('(min-width: 1025px) and (pointer: fine)', () => {
         const track = hTrackRef.current;
         const section = hSectionRef.current;
         if (!track || !section) return;

@@ -96,3 +96,6 @@ figcaption { margin-top: 8px; font-family: var(--font-mono); font-size: 11px; co
 
 @media (max-width: 900px) { .hero-grid, .shelf-grid, .svc-grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .container { width: calc(100% - 24px); } .header-right { width: 100%; justify-content: space-between; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
