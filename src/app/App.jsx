@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Mail, FileText, MessageCircle } from 'lucide-react';
 
 import { SITE_CONFIG } from '../site-config.js';
-import { PROJECTS, SKILLS } from './data.js';
+import { PROJECTS } from './data.js';
 import WebGLBackground from './components/WebGLBackground.jsx';
 import MagneticButton from './components/MagneticButton.jsx';
 import ProjectCard3D from './components/ProjectCard3D.jsx';
@@ -51,7 +51,6 @@ export default function App() {
   const [lang, setLang] = useState(readInitialLang);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
-  const [skillFilter, setSkillFilter] = useState('all');
   const [copiedUrl, setCopiedUrl] = useState(false);
   const [clock, setClock] = useState('');
 
@@ -155,20 +154,6 @@ export default function App() {
           },
         });
       });
-
-      gsap.from('.reveal-once', {
-        y: 22,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.08,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: '#services',
-          start: 'top 84%',
-          once: true,
-        },
-      });
     });
 
     const onResizeRefresh = () => ScrollTrigger.refresh();
@@ -188,16 +173,11 @@ export default function App() {
     const el = document.querySelector(id);
     if (!el) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, { duration: 0.8, offset: -16, force: true });
+      lenisRef.current.scrollTo(el, { duration: 0.75, offset: -16, force: true });
     } else {
       el.scrollIntoView({ behavior: 'smooth' });
     }
   };
-
-  const filteredSkills = useMemo(() => {
-    if (skillFilter === 'all') return SKILLS;
-    return SKILLS.filter((s) => s.domain === skillFilter);
-  }, [skillFilter]);
 
   const copyPortfolioUrl = async () => {
     try {
@@ -214,7 +194,7 @@ export default function App() {
       <WebGLBackground reducedMotion={reducedMotion} />
 
       <a className="skip-link" href="#work">
-        {isDe ? 'Zu den Projekten springen' : 'Skip to concept projects'}
+        {isDe ? 'Zu den Projekten springen' : 'Skip to website demonstrations'}
       </a>
 
       <header className="cine-header">
@@ -231,7 +211,7 @@ export default function App() {
 
         <nav className="cine-nav" aria-label={isDe ? 'Hauptnavigation' : 'Primary navigation'}>
           <button type="button" onClick={() => scrollTo('#work')}>
-            {isDe ? 'Projekte' : 'Projects'}
+            {isDe ? 'Demos' : 'Work'}
           </button>
           <button type="button" onClick={() => scrollTo('#services')}>
             {isDe ? 'Leistungen' : 'Services'}
@@ -272,9 +252,9 @@ export default function App() {
           <div className="hero-content">
             <motion.p
               className="hero-role"
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: reducedMotion ? 0 : 0.08, duration: 0.45 }}
+              transition={{ delay: reducedMotion ? 0 : 0.06, duration: 0.4 }}
             >
               {SITE_CONFIG.role[lang]}
             </motion.p>
@@ -284,7 +264,7 @@ export default function App() {
                 <motion.span
                   initial={{ y: '100%' }}
                   animate={{ y: '0%' }}
-                  transition={{ delay: reducedMotion ? 0 : 0.14, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ delay: reducedMotion ? 0 : 0.12, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 >
                   {isDe ? 'Websites, die neue' : 'Websites built to bring'}
                 </motion.span>
@@ -293,23 +273,23 @@ export default function App() {
                 <motion.span
                   initial={{ y: '100%' }}
                   animate={{ y: '0%' }}
-                  transition={{ delay: reducedMotion ? 0 : 0.22, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ delay: reducedMotion ? 0 : 0.2, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  {isDe ? 'Kunden für Sie gewinnen' : 'small businesses customers'}
+                  {isDe ? 'Kunden gewinnen' : 'businesses more clients'}
                 </motion.span>
               </span>
             </h1>
 
             <motion.div
               className="hero-bottom-row"
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: reducedMotion ? 0 : 0.32, duration: 0.5 }}
+              transition={{ delay: reducedMotion ? 0 : 0.28, duration: 0.45 }}
             >
               <p className="hero-lead">
                 {isDe
-                  ? 'Ich entwickle moderne Websites, Online-Shops und praktische Buchungs- sowie Anfrage-Lösungen für kleine Unternehmen. Klar gestaltet, mobil optimal nutzbar und direkt auf Anfragen ausgerichtet.'
-                  : 'I build modern websites, online stores, and practical booking and inquiry workflows for small businesses. Clear to read, fast on phones, and designed to turn visitors into real requests.'}
+                  ? 'Moderne Websites, Online-Shops und praktische Buchungs-Lösungen für kleine Unternehmen. Klar gestaltet und auf echte Anfragen ausgelegt.'
+                  : 'Modern websites, online stores, and practical booking flows for small businesses. Clear, mobile-first, and built for real inquiries.'}
               </p>
 
               <div className="hero-ctas">
@@ -327,7 +307,7 @@ export default function App() {
                   className="btn-ghost-cine"
                   onClick={() => scrollTo('#work')}
                 >
-                  {isDe ? `${projectCount} Konzepte ansehen` : `View ${projectCount} concepts`}
+                  {isDe ? `${projectCount} Demos ansehen` : `View ${projectCount} demos`}
                   <ArrowUpRight size={16} strokeWidth={1.8} />
                 </MagneticButton>
               </div>
@@ -335,21 +315,21 @@ export default function App() {
           </div>
         </section>
 
-        {/* 2. Horizontal Scrolling Concept Showcase */}
+        {/* 2. Selected Website Demonstrations */}
         <section className="horizontal-section" id="work" ref={hSectionRef}>
           <div className="h-header">
             <div>
-              <p className="section-label">{isDe ? 'Konzept-Demonstrationen' : 'Concept demonstrations'}</p>
+              <p className="section-label">{isDe ? 'Ausgewählte Demonstrationen' : 'Selected demonstrations'}</p>
               <h2>
                 {isDe
-                  ? `${projectCount} eigenständige Branchen-Konzepte`
-                  : `${projectCount} distinct industry concepts`}
+                  ? `${projectCount} eigenständige Konzept-Websites`
+                  : `${projectCount} independent website concepts`}
               </h2>
             </div>
             <p className="h-sub">
               {isDe
-                ? `Alle ${projectCount} Websites sind eigenständige Konzept-Demonstrationen und keine bezahlten Kundenaufträge. Jede Demo enthält einen regelbasierten FAQ-Chat und eine WhatsApp-Übergabe.`
-                : `All ${projectCount} sites below are independent concept demonstrations rather than client contracts. Each demo includes a rule-based FAQ chat and a WhatsApp inquiry flow.`}
+                ? 'Alle Projekte sind Konzept-Demonstrationen mit regelbasiertem FAQ-Chat und WhatsApp-Übergabe, keine bezahlten Kundenaufträge.'
+                : 'Concept demonstrations featuring rule-based FAQ chats and WhatsApp inquiry flows rather than paid client contracts.'}
             </p>
           </div>
 
@@ -367,25 +347,25 @@ export default function App() {
           </div>
         </section>
 
-        {/* 3. Interactive Services & Live Mini-Mockups */}
+        {/* 3. Services */}
         <section className="services-section" id="services">
           <div className="section-shell">
-            <div className="reveal-once section-head-split">
+            <div className="section-head-split">
               <div>
-                <p className="section-label">{isDe ? 'Leistungen für kleine Unternehmen' : 'Built for small businesses'}</p>
-                <h2>{isDe ? 'Praktische Lösungen für Ihren Alltag' : 'Practical solutions for your business'}</h2>
+                <p className="section-label">{isDe ? 'Leistungen' : 'Services'}</p>
+                <h2>{isDe ? 'Was ich für Betriebe umsetze' : 'Built around what businesses need'}</h2>
               </div>
               <p className="section-sub">
                 {isDe
-                  ? 'Wählen Sie einen Baustein, um direkt im Browser zu testen, wie Online-Shops, Buchungen, Kundenkonten und Übersichten funktionieren.'
-                  : 'Select any option below to try a working preview for online stores, booking flows, customer accounts, and internal dashboards.'}
+                  ? 'Vier klare Schwerpunkte mit echten Demo-Vorschauen und durchdachten Grundlagen für jeden Auftritt.'
+                  : 'Four focused categories illustrated by working concepts, with every technical foundation included.'}
               </p>
             </div>
             <ServicesShowcase lang={lang} projectCount={projectCount} />
           </div>
         </section>
 
-        {/* 4. Editorial About Me Section */}
+        {/* 4. About Me */}
         <section className="about-section" id="about">
           <div className="section-shell about-grid">
             <div className="about-portrait-wrap">
@@ -405,18 +385,13 @@ export default function App() {
               <h2>{SITE_CONFIG.fullName}</h2>
               <p className="about-lead">
                 {isDe
-                  ? 'Ich bin Rohit Ahire, ein unabhängiger Webentwickler mit Sitz in Deutschland. Ich entwickle moderne Websites, Online-Shops und individuelle digitale Lösungen für kleine Unternehmen.'
-                  : 'I am Rohit Ahire, an independent web developer based in Germany. I build modern websites, online stores, and custom digital solutions for small businesses.'}
+                  ? 'Unabhängiger Webentwickler in Deutschland. Ich baue moderne Websites, Online-Shops und digitale Lösungen für kleine Unternehmen.'
+                  : 'Independent web developer based in Germany, building modern websites, online stores, and practical digital solutions for small businesses.'}
               </p>
               <p className="about-body">
                 {isDe
-                  ? 'Mein Fokus liegt auf Ergebnissen, die im Tagesgeschäft helfen: einen professionellen Online-Auftritt aufbauen, mehr Kunden gewinnen, Produkte online verkaufen, Termine digital annehmen und wiederkehrende Fragen zuverlässig beantworten.'
-                  : 'My focus is on practical results that help run a business day to day: building a professional online presence, attracting more customers, selling products online, accepting bookings, and handling repetitive inquiries reliably.'}
-              </p>
-              <p className="about-body">
-                {isDe
-                  ? 'Alle gezeigten Demos sind Funktionskonzepte mit regelbasierten FAQ-Chatbots. Wenn ein Unternehmen weitergehende Automatisierung benötigt, richte ich auf Wunsch optionale Live-KI-Integrationen ein.'
-                  : 'Every demo on this site is a working concept featuring a rule-based FAQ chatbot. When a business needs broader automation, I also build optional live AI integrations tailored to your actual workflow.'}
+                  ? 'Alle gezeigten Demos nutzen regelbasierte FAQ-Chatbots. Wenn ein Unternehmen tiefere Automatisierung braucht, richte ich auf Wunsch optionale Live-KI-Integrationen ein.'
+                  : 'Every demo on this site uses a rule-based FAQ chatbot. When a business needs broader automation, I also build optional live AI integrations around your actual workflow.'}
               </p>
 
               <div className="about-actions">
@@ -439,65 +414,17 @@ export default function App() {
           </div>
         </section>
 
-        {/* 5. Filterable Capabilities */}
-        <section className="skills-section" id="skills">
-          <div className="section-shell">
-            <div className="section-head-split">
-              <div>
-                <p className="section-label">{isDe ? 'Schwerpunkte' : 'What I deliver'}</p>
-                <h2>{isDe ? 'Leistungen im Überblick' : 'Core capabilities'}</h2>
-              </div>
-
-              <div className="skill-filters" role="group" aria-label={isDe ? 'Schwerpunkte filtern' : 'Filter capabilities'}>
-                {[
-                  ['all', isDe ? 'Alle' : 'All'],
-                  ['web', isDe ? 'Websites' : 'Websites'],
-                  ['commerce', isDe ? 'Online-Shops' : 'E-commerce'],
-                  ['apps', isDe ? 'Buchung & Tools' : 'Booking & tools'],
-                  ['automation', isDe ? 'Chat & Automation' : 'Chat & automation'],
-                ].map(([key, label]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    className={skillFilter === key ? 'is-active' : ''}
-                    onClick={() => setSkillFilter(key)}
-                    aria-pressed={skillFilter === key}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <motion.div className="skills-grid" layout>
-              {filteredSkills.map((skill) => (
-                <motion.div
-                  key={skill.name}
-                  layout
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.2 }}
-                  className="skill-chip"
-                >
-                  {skill.name}
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </section>
-
-        {/* 6. Final Contact Stage */}
+        {/* 5. Contact */}
         <section className="contact-stage" id="contact">
           <div className="section-shell contact-inner">
-            <p className="section-label">{isDe ? 'Unverbindliches Gespräch' : 'Get in touch'}</p>
+            <p className="section-label">{isDe ? 'Kontakt' : 'Contact'}</p>
             <h2 className="contact-mega">
-              {isDe ? 'Starten wir Ihr Projekt' : 'Ready to build your website?'}
+              {isDe ? 'Starten wir Ihr Projekt' : 'Ready to build your site?'}
             </h2>
             <p className="contact-sub">
               {isDe
-                ? 'Schreiben Sie mir kurz per E-Mail oder WhatsApp, was Ihr Unternehmen braucht. Ich antworte persönlich und mache Ihnen einen klaren Vorschlag.'
-                : 'Send a short message by email or WhatsApp describing what your business needs. I will reply directly with a clear recommendation and timeline.'}
+                ? 'Schreiben Sie mir kurz per E-Mail oder WhatsApp. Ich melde mich persönlich mit einem klaren Vorschlag.'
+                : 'Send a brief note by email or WhatsApp. I will reply directly with a clear recommendation and timeline.'}
             </p>
 
             <div className="contact-btn-row">
@@ -514,7 +441,7 @@ export default function App() {
                 className="btn-ghost-cine"
               >
                 <MessageCircle size={16} strokeWidth={1.7} />
-                WhatsApp ({SITE_CONFIG.whatsappDisplay})
+                WhatsApp
               </MagneticButton>
 
               <MagneticButton
@@ -553,7 +480,7 @@ export default function App() {
 
               <MagneticButton className="btn-ghost-cine" onClick={copyPortfolioUrl}>
                 {copiedUrl ? <Check size={15} strokeWidth={1.8} /> : <Copy size={15} strokeWidth={1.7} />}
-                {copiedUrl ? (isDe ? 'Link kopiert' : 'Link copied') : isDe ? 'Link kopieren' : 'Copy link'}
+                {copiedUrl ? (isDe ? 'Kopiert' : 'Copied') : isDe ? 'Link kopieren' : 'Copy link'}
               </MagneticButton>
             </div>
           </div>

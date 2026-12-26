@@ -1,85 +1,109 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  ShoppingBag,
-  Globe,
-  Cpu,
-  Smartphone,
-  ShieldCheck,
-  LayoutDashboard,
-  Check,
-  Monitor,
-  Tablet,
-} from 'lucide-react';
+import { ArrowUpRight, X, Check, Minus, Plus } from 'lucide-react';
 
-const SERVICE_ITEMS = [
-  {
-    id: 'ecommerce',
-    icon: ShoppingBag,
-    title: { en: 'E-commerce websites', de: 'E-Commerce-Websites' },
-    desc: {
-      en: 'Fast online stores with variant pickers, clean cart drawers, and frictionless checkout paths',
-      de: 'Schnelle Online-Shops mit Variantenauswahl, Warenkorb und klarer Kasse',
-    },
-  },
+const SERVICE_CATEGORIES = [
   {
     id: 'business',
-    icon: Globe,
+    index: '01',
     title: { en: 'Business websites', de: 'Unternehmenswebsites' },
     desc: {
-      en: 'Distinct visual identity, verified opening hours, directions, and clear calls to action',
-      de: 'Eigenständige Gestaltung, verifizierte Zeiten, Route und klare Handlungsaufforderungen',
+      en: 'Clear, mobile-ready sites that present your services, opening hours, and directions so new customers can reach you quickly.',
+      de: 'Klare, mobile Websites für Leistungen, Öffnungszeiten und Anfahrt, damit neue Kunden Sie sofort finden.',
     },
+    desktopImg: './screenshots/rauher-mann-desktop.png',
+    mobileImg: './screenshots/express-waschcenter-mobile.png',
+    imgAlt: {
+      en: 'Preview of Gasthaus zum Rauhen Mann and Express Waschcenter concepts',
+      de: 'Vorschau der Konzepte Gasthaus zum Rauhen Mann und Express Waschcenter',
+    },
+    demoHref: './rauher-mann/',
+    demoLabel: { en: 'Open restaurant demo', de: 'Restaurant-Demo öffnen' },
+    actionLabel: { en: 'Preview details', de: 'Vorschau öffnen' },
+  },
+  {
+    id: 'ecommerce',
+    index: '02',
+    title: { en: 'E-commerce websites', de: 'E-Commerce-Websites' },
+    desc: {
+      en: 'Fast online stores with product options, clear pricing, cart flows, and straightforward checkout paths built for phones and desktops.',
+      de: 'Schnelle Online-Shops mit Varianten, klaren Preisen, Warenkorb und unkomplizierter Kasse auf Smartphone und Desktop.',
+    },
+    desktopImg: './screenshots/forno-rosso-desktop.png',
+    mobileImg: './screenshots/baeckerei-kornwerk-mobile.png',
+    imgAlt: {
+      en: 'Preview of FORNO ROSSO and Bäckerei Kornwerk concepts',
+      de: 'Vorschau der Konzepte FORNO ROSSO und Bäckerei Kornwerk',
+    },
+    demoHref: './forno-rosso/',
+    demoLabel: { en: 'Open pizzeria demo', de: 'Pizzeria-Demo öffnen' },
+    actionLabel: { en: 'Try cart preview', de: 'Warenkorb testen' },
+  },
+  {
+    id: 'booking',
+    index: '03',
+    title: { en: 'Booking & customer automation', de: 'Buchung & Kundenautomation' },
+    desc: {
+      en: 'Structured booking requests, rule-based FAQ chatbots, and WhatsApp handoffs that save time on repetitive daily inquiries.',
+      de: 'Strukturierte Terminanfragen, regelbasierte FAQ-Chatbots und WhatsApp-Übergaben für weniger Aufwand bei Routinefragen.',
+    },
+    desktopImg: './screenshots/atelier-anlass-desktop.png',
+    mobileImg: './screenshots/eisen-und-atem-mobile.png',
+    imgAlt: {
+      en: 'Preview of Atelier Anlass and EISEN & ATEM concepts',
+      de: 'Vorschau der Konzepte Atelier Anlass und EISEN & ATEM',
+    },
+    demoHref: './atelier-anlass/',
+    demoLabel: { en: 'Open events demo', de: 'Event-Demo öffnen' },
+    actionLabel: { en: 'Try inquiry preview', de: 'Anfrage-Flow testen' },
   },
   {
     id: 'webapps',
-    icon: Cpu,
-    title: { en: 'Custom web applications', de: 'Web-Anwendungen' },
+    index: '04',
+    title: { en: 'Custom web apps & dashboards', de: 'Web-Apps & Dashboards' },
     desc: {
-      en: 'Interactive calculators, quote builders, schedulers, and automated customer inquiry flows',
-      de: 'Interaktive Rechner, Konfiguratoren, Planer und automatisierte Anfrageprozesse',
+      en: 'Interactive quote calculators, internal order views, and tailored tools that replace manual spreadsheets.',
+      de: 'Interaktive Angebotsrechner, interne Bestellübersichten und individuelle Werkzeuge statt manueller Tabellen.',
     },
-  },
-  {
-    id: 'responsive',
-    icon: Smartphone,
-    title: { en: 'Responsive development', de: 'Responsive Umsetzung' },
-    desc: {
-      en: 'Built mobile-first so every grid, button, and form feels natural on phones, tablets, and desktops',
-      de: 'Mobile-first umgesetzt für natürliche Bedienung auf Smartphone, Tablet und Desktop',
+    desktopImg: './screenshots/copy-now-desktop.png',
+    mobileImg: './screenshots/kiosk-ecke-42-mobile.png',
+    imgAlt: {
+      en: 'Preview of Copy now! and KIOSK ECKE 42 concepts',
+      de: 'Vorschau der Konzepte Copy now! und KIOSK ECKE 42',
     },
-  },
-  {
-    id: 'auth',
-    icon: ShieldCheck,
-    title: { en: 'Auth & payment flows', de: 'Login & Zahlungen' },
-    desc: {
-      en: 'Customer accounts, role-based access, and Stripe-ready checkout integration when your project needs it',
-      de: 'Kundenkonten, geschützte Bereiche und vorbereitete Zahlungsabläufe nach Bedarf',
-    },
-  },
-  {
-    id: 'admin',
-    icon: LayoutDashboard,
-    title: { en: 'Admin dashboards', de: 'Admin-Dashboards' },
-    desc: {
-      en: 'Clean internal views to track orders, bookings, inquiries, and inventory without spreadsheet chaos',
-      de: 'Übersichtliche Oberflächen für Bestellungen, Termine, Anfragen und Bestände',
-    },
+    demoHref: './copy-now/',
+    demoLabel: { en: 'Open print calculator', de: 'Druckrechner öffnen' },
+    actionLabel: { en: 'Try order preview', de: 'Dashboard testen' },
   },
 ];
 
+const SHARED_FEATURES = [
+  { en: 'Responsive design', de: 'Responsives Design' },
+  { en: 'Authentication', de: 'Login & Kundenkonten' },
+  { en: 'Payment integration', de: 'Zahlungsanbindung' },
+  { en: 'SEO foundations', de: 'SEO-Grundlagen' },
+  { en: 'Performance optimization', de: 'Performance-Optimierung' },
+];
+
 export default function ServicesShowcase({ lang, projectCount = 10 }) {
-  const [active, setActive] = useState('ecommerce');
+  const [previewId, setPreviewId] = useState(null);
   const [cartQty, setCartQty] = useState(1);
   const [size, setSize] = useState('M');
-  const [viewport, setViewport] = useState('desktop');
-  const [authMode, setAuthMode] = useState('login');
-  const [paidStep, setPaidStep] = useState(false);
+  const [inquirySlot, setInquirySlot] = useState('morning');
+  const [inquirySent, setInquirySent] = useState(false);
   const [orderFilter, setOrderFilter] = useState('all');
 
   const isDe = lang === 'de';
-  const current = SERVICE_ITEMS.find((s) => s.id === active) || SERVICE_ITEMS[0];
+  const activeService = SERVICE_CATEGORIES.find((s) => s.id === previewId) || null;
+
+  useEffect(() => {
+    if (!previewId) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setPreviewId(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [previewId]);
 
   const demoOrders = [
     { id: '#1042', client: 'M. Braun', total: '€184.00', status: 'paid' },
@@ -87,214 +111,269 @@ export default function ServicesShowcase({ lang, projectCount = 10 }) {
     { id: '#1040', client: 'S. Richter', total: '€310.00', status: 'paid' },
   ].filter((o) => orderFilter === 'all' || o.status === orderFilter);
 
+  const openPreview = (id) => {
+    setInquirySent(false);
+    setPreviewId(id);
+  };
+
   return (
-    <div className="services-showcase">
-      <div className="services-list" role="tablist" aria-label={isDe ? 'Leistungen' : 'Services'}>
-        {SERVICE_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const isActive = item.id === active;
-          return (
+    <>
+      <div className="services-editorial-grid">
+        {SERVICE_CATEGORIES.map((service) => (
+          <article key={service.id} className="service-editorial-item">
             <button
-              key={item.id}
               type="button"
-              role="tab"
-              aria-selected={isActive}
-              className={`service-row-btn ${isActive ? 'is-active' : ''}`}
-              onClick={() => setActive(item.id)}
+              className="service-media-btn"
+              onClick={() => openPreview(service.id)}
+              aria-label={`${service.title[lang]}: ${service.actionLabel[lang]}`}
             >
-              <span className="service-row-icon">
-                <Icon size={17} strokeWidth={1.6} aria-hidden="true" />
-              </span>
-              <span className="service-row-text">
-                <strong>{item.title[lang]}</strong>
-                <span>{item.desc[lang]}</span>
-              </span>
+              <img
+                src={service.desktopImg}
+                alt={service.imgAlt[lang]}
+                className="service-img-desktop"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                src={service.mobileImg}
+                alt=""
+                aria-hidden="true"
+                className="service-img-mobile"
+                loading="lazy"
+                decoding="async"
+              />
             </button>
-          );
-        })}
+
+            <div className="service-editorial-body">
+              <div className="service-meta-line">
+                <span className="tabular">{service.index}</span>
+              </div>
+              <h3>{service.title[lang]}</h3>
+              <p>{service.desc[lang]}</p>
+
+              <div className="service-editorial-links">
+                <button
+                  type="button"
+                  className="service-link-btn"
+                  onClick={() => openPreview(service.id)}
+                >
+                  {service.actionLabel[lang]}
+                </button>
+                <a href={service.demoHref} className="service-demo-link">
+                  {service.demoLabel[lang]}
+                  <ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
 
-      <div className="service-stage" role="tabpanel">
-        <div className="service-stage-top">
-          <span className="stage-label">{current.title[lang]}</span>
-          <span className="stage-tag">{isDe ? 'Interaktive Vorschau (Demo)' : 'Interactive preview (demo)'}</span>
-        </div>
+      <div className="shared-features-strip" aria-label={isDe ? 'In jedem Projekt enthalten' : 'Included across every build'}>
+        <span className="features-strip-label">
+          {isDe ? 'Standard in jedem Projekt' : 'Built into every project'}
+        </span>
+        <ul className="features-strip-list">
+          {SHARED_FEATURES.map((feat) => (
+            <li key={feat.en}>{feat[lang]}</li>
+          ))}
+        </ul>
+      </div>
 
-        <AnimatePresence mode="wait">
+      <AnimatePresence>
+        {activeService && (
           <motion.div
-            key={`${active}-${lang}`}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="stage-canvas"
+            className="modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="svc-modal-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setPreviewId(null)}
           >
-            {active === 'ecommerce' && (
-              <div className="mock-ecom">
-                <div className="mock-product-photo">
-                  <div className="mock-swatch-label">Studio Canvas Tote</div>
-                  <div className="mock-price">€48.00</div>
-                </div>
-                <div className="mock-ecom-controls">
-                  <div className="mock-field-label">{isDe ? 'Größe' : 'Size'}</div>
-                  <div className="mock-btn-group">
-                    {['S', 'M', 'L'].map((s) => (
-                      <button
-                        key={s}
-                        type="button"
-                        className={size === s ? 'is-active' : ''}
-                        onClick={() => setSize(s)}
-                      >
-                        {s}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="mock-field-label">{isDe ? 'Menge' : 'Quantity'}</div>
-                  <div className="mock-qty-row">
-                    <button type="button" onClick={() => setCartQty((q) => Math.max(1, q - 1))}>−</button>
-                    <span className="tabular">{cartQty}</span>
-                    <button type="button" onClick={() => setCartQty((q) => Math.min(9, q + 1))}>+</button>
-                  </div>
-                  <div className="mock-total-bar">
-                    <span>{isDe ? `Zwischensumme (${size})` : `Subtotal (${size})`}</span>
-                    <strong className="tabular">€{(cartQty * 48).toFixed(2)}</strong>
-                  </div>
-                </div>
+            <motion.div
+              className="svc-modal-shell"
+              initial={{ opacity: 0, y: 16, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.98 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="modal-topbar">
+                <span className="modal-meta">
+                  {activeService.index} · {isDe ? 'Interaktive Demo-Vorschau' : 'Interactive demo preview'}
+                </span>
+                <button
+                  type="button"
+                  className="modal-icon-btn"
+                  onClick={() => setPreviewId(null)}
+                  aria-label={isDe ? 'Vorschau schließen' : 'Close preview'}
+                >
+                  <X size={16} strokeWidth={1.8} />
+                </button>
               </div>
-            )}
 
-            {active === 'business' && (
-              <div className="mock-business">
-                <div className="mock-biz-hero">
-                  <strong>Express Waschcenter</strong>
-                  <span>Hamburg · Zimmerpforte 4–6</span>
-                </div>
-                <div className="mock-biz-grid">
-                  <div>
-                    <span className="mock-muted">{isDe ? 'Öffnungszeiten' : 'Opening hours'}</span>
-                    <strong>Mo–Sa 08:00–18:00</strong>
-                  </div>
-                  <div>
-                    <span className="mock-muted">{isDe ? 'Konzept-Demos' : 'Concept demos'}</span>
-                    <strong>{projectCount} {isDe ? 'Branchen live' : 'industries live'}</strong>
-                  </div>
-                </div>
-                <a href="./express-waschcenter/" className="mock-inline-link">
-                  {isDe ? 'Echtes Demo-Konzept ansehen' : 'Open live business concept'}
-                </a>
-              </div>
-            )}
+              <div className="svc-modal-body">
+                <h3 id="svc-modal-title">{activeService.title[lang]}</h3>
+                <p className="svc-modal-desc">{activeService.desc[lang]}</p>
 
-            {active === 'webapps' && (
-              <div className="mock-webapp">
-                <div className="mock-app-header">
-                  <strong>Copy now!</strong>
-                  <span className="mock-muted">{isDe ? 'Lokale Kalkulation' : 'Client-side calculator'}</span>
-                </div>
-                <div className="mock-app-rows">
-                  <div><span>DIN A4 · 120 g/m²</span><span className="tabular">25 Stk.</span></div>
-                  <div><span>{isDe ? 'Staffelrabatt' : 'Volume discount'}</span><span className="tabular">−5%</span></div>
-                  <div className="is-total"><span>{isDe ? 'Richtpreis' : 'Illustrative total'}</span><strong className="tabular">€14.25</strong></div>
-                </div>
-                <a href="./copy-now/" className="mock-inline-link">
-                  {isDe ? 'Vollständigen Rechner testen' : 'Try full quote builder'}
-                </a>
-              </div>
-            )}
-
-            {active === 'responsive' && (
-              <div className="mock-responsive">
-                <div className="mock-vp-switch">
-                  {[
-                    ['desktop', Monitor, 'Desktop'],
-                    ['tablet', Tablet, 'Tablet'],
-                    ['mobile', Smartphone, 'Mobile'],
-                  ].map(([key, Icon, label]) => (
-                    <button
-                      key={key}
-                      type="button"
-                      className={viewport === key ? 'is-active' : ''}
-                      onClick={() => setViewport(key)}
-                    >
-                      <Icon size={14} strokeWidth={1.6} aria-hidden="true" />
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                <div className={`mock-vp-frame vp-${viewport}`}>
-                  <div className="vp-bar" />
-                  <div className="vp-grid">
-                    <div className="vp-block is-main" />
-                    <div className="vp-block" />
-                    <div className="vp-block" />
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {active === 'auth' && (
-              <div className="mock-auth">
-                <div className="mock-vp-switch">
-                  <button type="button" className={authMode === 'login' ? 'is-active' : ''} onClick={() => { setAuthMode('login'); setPaidStep(false); }}>
-                    {isDe ? 'Anmeldung' : 'Sign in'}
-                  </button>
-                  <button type="button" className={authMode === 'checkout' ? 'is-active' : ''} onClick={() => { setAuthMode('checkout'); setPaidStep(false); }}>
-                    {isDe ? 'Checkout' : 'Checkout'}
-                  </button>
-                </div>
-                {authMode === 'login' ? (
-                  <div className="mock-auth-box">
-                    <span className="mock-muted">{isDe ? 'Demo-Login-Oberfläche (keine echten Daten)' : 'Demo auth UI (no real credentials stored)'}</span>
-                    <div className="mock-fake-input">name@company.com</div>
-                    <div className="mock-fake-input">••••••••••••</div>
-                    <button type="button" className="mock-action-btn" onClick={() => setAuthMode('checkout')}>
-                      {isDe ? 'Weiter zum Checkout' : 'Continue to checkout'}
-                    </button>
-                  </div>
-                ) : (
-                  <div className="mock-auth-box">
-                    <div className="mock-total-bar">
-                      <span>{isDe ? 'Projekt-Anzahlung (Beispiel)' : 'Deposit preview (sample)'}</span>
-                      <strong className="tabular">€450.00</strong>
+                {activeService.id === 'business' && (
+                  <div className="svc-preview-panel">
+                    <div className="svc-kv-row">
+                      <span>{isDe ? 'Branchen-Demos live' : 'Industry demos live'}</span>
+                      <strong className="tabular">{projectCount}</strong>
                     </div>
-                    <button type="button" className="mock-action-btn" onClick={() => setPaidStep(true)}>
-                      {paidStep ? (
+                    <div className="svc-kv-row">
+                      <span>{isDe ? 'Sprachen' : 'Languages'}</span>
+                      <strong>DE / EN</strong>
+                    </div>
+                    <div className="svc-kv-row">
+                      <span>{isDe ? 'Beispiel-Öffnungsstatus' : 'Example hours status'}</span>
+                      <strong>Mo–Sa 08:00–18:00</strong>
+                    </div>
+                    <p className="svc-note">
+                      {isDe
+                        ? 'Enthält verifizierte Kontaktangaben, Anfahrtslinks, klare Lesbarkeit auf Mobilgeräten und ein leicht pflegbares Layout.'
+                        : 'Includes clear opening hours, directions links, mobile-first typography, and straightforward contact paths.'}
+                    </p>
+                  </div>
+                )}
+
+                {activeService.id === 'ecommerce' && (
+                  <div className="svc-preview-panel">
+                    <div className="svc-kv-row">
+                      <span>Studio Canvas Tote</span>
+                      <strong className="tabular">€48.00</strong>
+                    </div>
+                    <div className="svc-inline-controls">
+                      <span className="mock-field-label">{isDe ? 'Größe' : 'Size'}</span>
+                      <div className="mock-btn-group">
+                        {['S', 'M', 'L'].map((s) => (
+                          <button
+                            key={s}
+                            type="button"
+                            className={size === s ? 'is-active' : ''}
+                            onClick={() => setSize(s)}
+                          >
+                            {s}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="svc-inline-controls">
+                      <span className="mock-field-label">{isDe ? 'Menge' : 'Quantity'}</span>
+                      <div className="mock-qty-row">
+                        <button
+                          type="button"
+                          onClick={() => setCartQty((q) => Math.max(1, q - 1))}
+                          aria-label={isDe ? 'Menge verringern' : 'Decrease quantity'}
+                        >
+                          <Minus size={14} />
+                        </button>
+                        <span className="tabular">{cartQty}</span>
+                        <button
+                          type="button"
+                          onClick={() => setCartQty((q) => Math.min(9, q + 1))}
+                          aria-label={isDe ? 'Menge erhöhen' : 'Increase quantity'}
+                        >
+                          <Plus size={14} />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="svc-total-row">
+                      <span>{isDe ? `Zwischensumme (${size})` : `Subtotal (${size})`}</span>
+                      <strong className="tabular">€{(cartQty * 48).toFixed(2)}</strong>
+                    </div>
+                  </div>
+                )}
+
+                {activeService.id === 'booking' && (
+                  <div className="svc-preview-panel">
+                    <p className="svc-note">
+                      {isDe
+                        ? 'Lokale Simulation ohne Versand: Kunden wählen ein Zeitfenster und wechseln bei Bedarf direkt zu WhatsApp.'
+                        : 'Local simulation (no data sent): customers pick a preferred window and can transition straight to WhatsApp.'}
+                    </p>
+                    <div className="mock-btn-group">
+                      {[
+                        ['morning', isDe ? 'Vormittags' : 'Morning'],
+                        ['afternoon', isDe ? 'Nachmittags' : 'Afternoon'],
+                        ['evening', isDe ? 'Abends' : 'Evening'],
+                      ].map(([key, label]) => (
+                        <button
+                          key={key}
+                          type="button"
+                          className={inquirySlot === key ? 'is-active' : ''}
+                          onClick={() => {
+                            setInquirySlot(key);
+                            setInquirySent(false);
+                          }}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      className="mock-action-btn"
+                      onClick={() => setInquirySent(true)}
+                    >
+                      {inquirySent ? (
                         <>
-                          <Check size={14} strokeWidth={2} /> {isDe ? 'Demo-Flow simuliert' : 'Demo flow simulated'}
+                          <Check size={14} strokeWidth={2} />
+                          {isDe ? 'Demo-Nachricht vorbereitet' : 'Demo inquiry prepared'}
                         </>
-                      ) : isDe ? 'Zahlungsfluss testen' : 'Simulate checkout step'}
+                      ) : isDe ? 'Anfrage-Vorschau simulieren' : 'Simulate inquiry summary'}
                     </button>
                   </div>
                 )}
-              </div>
-            )}
 
-            {active === 'admin' && (
-              <div className="mock-admin">
-                <div className="mock-vp-switch">
-                  {[['all', isDe ? 'Alle' : 'All'], ['paid', isDe ? 'Bezahlt' : 'Paid'], ['pending', isDe ? 'Offen' : 'Pending']].map(([k, lbl]) => (
-                    <button key={k} type="button" className={orderFilter === k ? 'is-active' : ''} onClick={() => setOrderFilter(k)}>
-                      {lbl}
-                    </button>
-                  ))}
-                </div>
-                <div className="mock-table">
-                  {demoOrders.map((o) => (
-                    <div key={o.id} className="mock-table-row">
-                      <span className="tabular">{o.id}</span>
-                      <span>{o.client}</span>
-                      <span className="tabular">{o.total}</span>
-                      <span className={`mock-status st-${o.status}`}>
-                        {o.status === 'paid' ? (isDe ? 'Bezahlt' : 'Paid') : isDe ? 'Offen' : 'Pending'}
-                      </span>
+                {activeService.id === 'webapps' && (
+                  <div className="svc-preview-panel">
+                    <div className="mock-vp-switch">
+                      {[
+                        ['all', isDe ? 'Alle' : 'All'],
+                        ['paid', isDe ? 'Bezahlt' : 'Paid'],
+                        ['pending', isDe ? 'Offen' : 'Pending'],
+                      ].map(([key, label]) => (
+                        <button
+                          key={key}
+                          type="button"
+                          className={orderFilter === key ? 'is-active' : ''}
+                          onClick={() => setOrderFilter(key)}
+                        >
+                          {label}
+                        </button>
+                      ))}
                     </div>
-                  ))}
+                    <div className="mock-table">
+                      {demoOrders.map((o) => (
+                        <div key={o.id} className="mock-table-row">
+                          <span className="tabular">{o.id}</span>
+                          <span>{o.client}</span>
+                          <span className="tabular">{o.total}</span>
+                          <span className={`mock-status st-${o.status}`}>
+                            {o.status === 'paid' ? (isDe ? 'Bezahlt' : 'Paid') : isDe ? 'Offen' : 'Pending'}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="svc-modal-footer">
+                  <a href={activeService.demoHref} className="btn-primary-cine">
+                    {activeService.demoLabel[lang]}
+                    <ArrowUpRight size={15} strokeWidth={1.8} />
+                  </a>
                 </div>
               </div>
-            )}
+            </motion.div>
           </motion.div>
-        </AnimatePresence>
-      </div>
-    </div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
