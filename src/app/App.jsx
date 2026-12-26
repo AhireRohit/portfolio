@@ -8,7 +8,6 @@ import { ArrowUpRight, Check, Copy, Mail, FileText, Terminal, Sparkles } from 'l
 import { SITE_CONFIG } from '../site-config.js';
 import { PROJECTS, SKILLS } from './data.js';
 import WebGLBackground from './components/WebGLBackground.jsx';
-import CustomCursor from './components/CustomCursor.jsx';
 import MagneticButton from './components/MagneticButton.jsx';
 import Preloader from './components/Preloader.jsx';
 import ProjectCard3D from './components/ProjectCard3D.jsx';
@@ -56,7 +55,6 @@ export default function App() {
   const [copiedBrief, setCopiedBrief] = useState(false);
   const [toast, setToast] = useState('');
   const [clock, setClock] = useState('');
-  const [heroMouse, setHeroMouse] = useState({ x: 0, y: 0 });
 
   const hSectionRef = useRef(null);
   const hTrackRef = useRef(null);
@@ -170,12 +168,13 @@ export default function App() {
         gsap.to(track, {
           x: () => -getScrollDist(),
           ease: 'none',
+          force3D: true,
           scrollTrigger: {
             trigger: section,
             start: 'top top',
             end: () => `+=${getScrollDist()}`,
             pin: true,
-            scrub: 0.7,
+            scrub: 0.6,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
@@ -260,7 +259,6 @@ export default function App() {
   return (
     <div className={`app-shell ${auroraMode ? 'is-aurora' : ''}`}>
       <WebGLBackground auroraMode={auroraMode} reducedMotion={reducedMotion} />
-      <CustomCursor reducedMotion={reducedMotion} />
       <Preloader reducedMotion={reducedMotion} />
 
       <a className="skip-link" href="#work">
@@ -275,22 +273,21 @@ export default function App() {
             e.preventDefault();
             scrollTo('#top');
           }}
-          data-cursor="HOME"
         >
           <strong>{SITE_CONFIG.brandName}</strong>
         </a>
 
         <nav className="cine-nav" aria-label={isDe ? 'Hauptnavigation' : 'Primary navigation'}>
-          <button type="button" onClick={() => scrollTo('#work')} data-cursor="VIEW">
+          <button type="button" onClick={() => scrollTo('#work')}>
             {isDe ? 'Konzepte' : 'Concepts'}
           </button>
-          <button type="button" onClick={() => scrollTo('#services')} data-cursor="DEMO">
+          <button type="button" onClick={() => scrollTo('#services')}>
             {isDe ? 'Leistungen' : 'Services'}
           </button>
-          <button type="button" onClick={() => scrollTo('#lab')} data-cursor="LAB">
+          <button type="button" onClick={() => scrollTo('#lab')}>
             {isDe ? 'Systeme' : 'Architecture'}
           </button>
-          <button type="button" onClick={() => scrollTo('#contact')} data-cursor="PING">
+          <button type="button" onClick={() => scrollTo('#contact')}>
             {isDe ? 'Kontakt' : 'Contact'}
           </button>
         </nav>
@@ -320,7 +317,6 @@ export default function App() {
             onClick={() => setAuroraMode((p) => !p)}
             aria-label={isDe ? 'Aurora-Shader umschalten' : 'Toggle Aurora shader mode'}
             title="Shift+E"
-            data-cursor="FX"
           >
             <Sparkles size={14} strokeWidth={1.7} />
           </button>
@@ -329,15 +325,7 @@ export default function App() {
 
       <main id="top">
         {/* 1. Hero */}
-        <section
-          className="hero-stage"
-          onPointerMove={(e) => {
-            if (reducedMotion || !window.matchMedia('(pointer: fine)').matches) return;
-            const x = (e.clientX / window.innerWidth - 0.5) * 20;
-            const y = (e.clientY / window.innerHeight - 0.5) * 14;
-            setHeroMouse({ x, y });
-          }}
-        >
+        <section className="hero-stage">
           <div className="hero-content">
             <motion.p
               className="hero-role"
@@ -348,14 +336,7 @@ export default function App() {
               {SITE_CONFIG.role[lang]}
             </motion.p>
 
-            <h1
-              className="hero-headline"
-              style={
-                reducedMotion
-                  ? undefined
-                  : { transform: `translate3d(${heroMouse.x * 0.32}px, ${heroMouse.y * 0.25}px, 0)` }
-              }
-            >
+            <h1 className="hero-headline">
               <span className="hl-row">
                 <motion.span
                   initial={{ y: '105%' }}
@@ -392,7 +373,6 @@ export default function App() {
                 <MagneticButton
                   className="btn-primary-cine"
                   onClick={() => scrollTo('#contact')}
-                  cursorLabel="DEMO"
                 >
                   {isDe ? 'Kostenlose Demo anfragen' : 'Request a free demo'}
                   <ArrowUpRight size={16} strokeWidth={1.8} />
@@ -400,7 +380,6 @@ export default function App() {
                 <MagneticButton
                   className="btn-ghost-cine"
                   onClick={() => scrollTo('#work')}
-                  cursorLabel="WORK"
                 >
                   {isDe ? 'Zehn Konzepte ansehen' : 'Explore ten concepts'}
                 </MagneticButton>
@@ -554,7 +533,6 @@ export default function App() {
                   as="a"
                   href={`mailto:${SITE_CONFIG.contactEmail}?subject=Free%20website%20demo%20request`}
                   className="btn-primary-cine"
-                  cursorLabel="EMAIL"
                 >
                   <Mail size={16} strokeWidth={1.7} /> {isDe ? 'Demo per E-Mail anfragen' : 'Request demo by email'}
                 </MagneticButton>
@@ -562,7 +540,6 @@ export default function App() {
                 <MagneticButton
                   className="btn-primary-cine"
                   onClick={copyDemoBrief}
-                  cursorLabel="BRIEF"
                 >
                   {copiedBrief ? <Check size={16} strokeWidth={1.8} /> : <Copy size={16} strokeWidth={1.7} />}
                   {copiedBrief ? (isDe ? 'Vorlage kopiert' : 'Brief copied') : isDe ? 'Demo-Anfragevorlage kopieren' : 'Copy free demo brief'}
@@ -575,7 +552,6 @@ export default function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-ghost-cine"
-                cursorLabel="GITHUB"
               >
                 <GitHubIcon /> GitHub (@AhireRohit)
               </MagneticButton>
@@ -587,7 +563,6 @@ export default function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-ghost-cine"
-                  cursorLabel="LINKEDIN"
                 >
                   <LinkedInIcon /> LinkedIn
                 </MagneticButton>
@@ -600,7 +575,6 @@ export default function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-ghost-cine"
-                  cursorLabel="PDF"
                 >
                   <FileText size={16} strokeWidth={1.7} /> Resume
                 </MagneticButton>
@@ -609,7 +583,6 @@ export default function App() {
               <MagneticButton
                 className="btn-ghost-cine"
                 onClick={copyPortfolioUrl}
-                cursorLabel="COPY"
               >
                 {copiedUrl ? <Check size={15} strokeWidth={1.8} /> : <Copy size={15} strokeWidth={1.7} />}
                 {copiedUrl ? (isDe ? 'Link kopiert' : 'URL copied') : isDe ? 'Link kopieren' : 'Copy portfolio URL'}
@@ -644,7 +617,6 @@ export default function App() {
           type="button"
           className="term-trigger"
           onClick={() => setTermOpen(true)}
-          data-cursor="CMD"
           title={isDe ? 'Terminal öffnen (oder "rohit" tippen)' : 'Open terminal (or type "rohit")'}
         >
           <Terminal size={13} strokeWidth={1.7} />

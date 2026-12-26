@@ -116,7 +116,7 @@ export default function ProjectModal({ project, projects, lang, onClose, onNavig
                 </div>
 
                 <div className="modal-actions">
-                  <a href={project.href} className="btn-primary-cine" data-cursor="LAUNCH">
+                  <a href={project.href} className="btn-primary-cine">
                     {lang === 'de' ? 'Live-Demo starten' : 'Launch Live Demo'} <ArrowUpRight size={17} />
                   </a>
                   <span className="modal-hint">

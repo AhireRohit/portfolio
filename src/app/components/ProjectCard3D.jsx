@@ -1,40 +1,9 @@
-import { useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
 export default function ProjectCard3D({ project, lang, onSelect }) {
-  const ref = useRef(null);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
-
-  const handleMove = (e) => {
-    if (!ref.current || !window.matchMedia('(pointer: fine)').matches) return;
-    const rect = ref.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    setTilt({
-      rx: (0.5 - py) * 11,
-      ry: (px - 0.5) * 13,
-      gx: px * 100,
-      gy: py * 100,
-    });
-  };
-
-  const handleLeave = () => {
-    setTilt({ rx: 0, ry: 0, gx: 50, gy: 50 });
-  };
-
   return (
     <article
-      ref={ref}
-      className="project-card-3d"
-      data-cursor="VIEW"
-      style={{
-        '--card-accent': project.accent,
-        '--gx': `${tilt.gx}%`,
-        '--gy': `${tilt.gy}%`,
-        transform: `perspective(1100px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-      }}
-      onPointerMove={handleMove}
-      onPointerLeave={handleLeave}
+      className="project-card"
       onClick={() => onSelect(project)}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -46,7 +15,6 @@ export default function ProjectCard3D({ project, lang, onSelect }) {
       tabIndex={0}
       aria-label={`${project.name} — ${lang === 'de' ? 'Vorschau öffnen' : 'Open immersive preview'}`}
     >
-      <div className="card-sheen" aria-hidden="true" />
       <div className="card-media-wrap">
         <img
           src={project.desktopImg}

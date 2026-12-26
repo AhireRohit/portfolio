@@ -33,7 +33,6 @@ export default function NeuralLab({ lang }) {
               style={{ left: `${node.x}%`, top: `${node.y}%`, '--node-color': node.accent }}
               onClick={() => setActiveId(node.id)}
               onMouseEnter={() => setActiveId(node.id)}
-              data-cursor="LAB"
               aria-pressed={isActive}
             >
               <span className="node-code">{node.code}</span>

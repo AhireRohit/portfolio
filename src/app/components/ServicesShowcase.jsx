@@ -101,7 +101,6 @@ export default function ServicesShowcase({ lang }) {
               aria-selected={isActive}
               className={`service-row-btn ${isActive ? 'is-active' : ''}`}
               onClick={() => setActive(item.id)}
-              data-cursor="PREVIEW"
             >
               <span className="service-row-icon">
                 <Icon size={17} strokeWidth={1.6} aria-hidden="true" />

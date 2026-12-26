@@ -93,8 +93,7 @@ button:active, a:active { transform: scale(0.98); }
   transform: translate3d(0, 0, 0);
   background: var(--bg);
 }
-.webgl-layer,
-.particle-layer {
+.webgl-layer {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -108,37 +107,6 @@ button:active, a:active { transform: scale(0.98); }
   isolation: isolate;
 }
 main { position: relative; z-index: 2; }
-
-/* GPU-only custom magnetic cursor (pointer: fine only) */
-.custom-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 64px;
-  height: 64px;
-  margin: -32px 0 0 -32px;
-  border-radius: 999px;
-  border: 1.5px solid var(--accent);
-  pointer-events: none;
-  z-index: 9999;
-  display: grid;
-  place-items: center;
-  transform-origin: center;
-  scale: 0.2;
-  background: transparent;
-  transition: scale 160ms ease, background-color 160ms ease, opacity 160ms ease;
-}
-.custom-cursor.is-expanded {
-  scale: 1;
-  background: var(--accent);
-}
-.custom-cursor.is-pressed { scale: 0.88; }
-.cursor-label {
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--accent-ink);
-}
 
 /* Preloader */
 .preloader {
@@ -241,9 +209,10 @@ main { position: relative; z-index: 2; }
 .icon-chip:hover { border-color: var(--accent); color: var(--accent); }
 
 /* Buttons */
-.magnetic-btn {
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+.action-btn {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
+.action-btn:hover { transform: translateY(-2px); }
 .btn-primary-cine,
 .btn-ghost-cine {
   display: inline-flex;
@@ -374,7 +343,7 @@ h2 {
   will-change: transform;
 }
 
-.project-card-3d {
+.project-card {
   position: relative;
   width: clamp(300px, 34vw, 480px);
   flex-shrink: 0;
@@ -383,20 +352,13 @@ h2 {
   background: var(--surface);
   overflow: hidden;
   cursor: pointer;
-  transform-style: preserve-3d;
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, background-color 200ms ease;
 }
-.project-card-3d:hover { border-color: var(--line-strong); }
-.card-sheen {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 3;
-  background: radial-gradient(380px circle at var(--gx) var(--gy), var(--white-10), transparent 60%);
-  opacity: 0;
-  transition: opacity 200ms ease;
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+  background: var(--surface-raised);
 }
-.project-card-3d:hover .card-sheen { opacity: 1; }
 .card-media-wrap {
   position: relative;
   aspect-ratio: 16 / 10;
@@ -412,7 +374,7 @@ h2 {
   object-position: top;
   transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.project-card-3d:hover .card-desktop-img { transform: scale(1.03); }
+.project-card:hover .card-desktop-img { transform: scale(1.03); }
 .card-mobile-img { position: absolute; right: 12px; bottom: 12px; width: 64px; border-radius: 8px; border: 1.5px solid var(--white-85); }
 .card-index {
   position: absolute;
@@ -868,15 +830,14 @@ h2 {
     scroll-snap-type: x mandatory;
   }
   .h-track { padding-inline: clamp(16px, 4vw, 32px); }
-  .project-card-3d { width: clamp(290px, 46vw, 420px); scroll-snap-align: center; }
+  .project-card { width: clamp(290px, 46vw, 420px); scroll-snap-align: center; }
   .services-showcase, .neural-lab, .modal-stage, .mock-ecom { grid-template-columns: 1fr; }
   .lab-graph { min-height: 292px; }
   .lab-node { min-width: 120px; padding: 8px 12px; }
-  .custom-cursor { display: none; }
 }
 
 @media (max-width: 768px) {
-  .project-card-3d { width: min(82vw, 380px); }
+  .project-card { width: min(82vw, 380px); }
   .mock-biz-grid { grid-template-columns: 1fr; }
   .modal-shell { max-height: 94svh; }
   .modal-stage { padding: 16px; gap: 20px; }
@@ -891,7 +852,7 @@ h2 {
   .hero-ctas { width: 100%; }
   .hero-ctas .btn-primary-cine,
   .hero-ctas .btn-ghost-cine { width: 100%; justify-content: center; }
-  .project-card-3d { width: 86%; min-width: 280px; max-width: 360px; }
+  .project-card { width: 86%; min-width: 280px; max-width: 360px; }
   .lab-graph {
     min-height: auto;
     padding: 16px;
@@ -923,6 +884,5 @@ h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .custom-cursor { display: none; }
-  .hero-headline, .magnetic-btn, .project-card-3d { transition: none; }
+  .hero-headline, .action-btn, .project-card, .card-desktop-img { transition: none; }
 }
