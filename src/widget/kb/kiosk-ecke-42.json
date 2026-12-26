@@ -1,0 +1,60 @@
+{
+  "businessName": "KIOSK ECKE 42",
+  "industry": { "de": "Kiosk & Paketshop (Konzept)", "en": "Corner Shop & Parcels (Concept)" },
+  "actionLabel": { "de": "Produkt- / Paket-Anfrage", "en": "Product / parcel inquiry" },
+  "showDateTime": false,
+  "theme": {
+    "bg": "var(--surface)",
+    "surface": "var(--bg)",
+    "ink": "var(--ink)",
+    "muted": "var(--muted)",
+    "border": "var(--ink)",
+    "accent": "var(--yellow)",
+    "accentInk": "#111520",
+    "radius": "6px",
+    "font": "var(--font-sans)"
+  },
+  "greeting": {
+    "de": "Hey! Fragen Sie nach Muster-Öffnungszeiten, Paketdiensten, Kartenzahlung oder dem Sortiment.",
+    "en": "Hey! Ask about sample hours, parcel carriers, card payments, or shelf categories."
+  },
+  "services": [
+    { "de": "Produktverfügbarkeit (Demo)", "en": "Product inquiry (demo)" },
+    { "de": "Paketannahme / Abholung", "en": "Parcel drop-off / pickup" },
+    { "de": "Druck / Retourenlabel", "en": "Print / return label" }
+  ],
+  "faqs": [
+    {
+      "question": { "de": "Öffnungszeiten?", "en": "Opening hours?" },
+      "keywords": { "de": ["öffnungszeiten", "wann", "geöffnet", "spät", "uhr", "heute"], "en": ["hours", "open", "late", "time", "today"] },
+      "answer": {
+        "de": "Musterzeiten dieser Demo: täglich 07:00–23:00 Uhr.",
+        "en": "Sample concept hours: daily 07:00–23:00."
+      }
+    },
+    {
+      "question": { "de": "Welche Paketdienste?", "en": "Which parcel carriers?" },
+      "keywords": { "de": ["paket", "dhl", "hermes", "dpd", "retoure", "abholen"], "en": ["parcel", "package", "dhl", "hermes", "dpd", "return"] },
+      "answer": {
+        "de": "Musterangabe: Annahme und Abholung kleiner bis mittlerer Pakete über DHL, Hermes und DPD.",
+        "en": "Sample listing: drop-off and pickup for small to medium parcels via DHL, Hermes, and DPD."
+      }
+    },
+    {
+      "question": { "de": "Geht Kartenzahlung?", "en": "Do you accept cards?" },
+      "keywords": { "de": ["karte", "ec", "visa", "mastercard", "kontaktlos", "bezahlen"], "en": ["card", "visa", "mastercard", "contactless", "pay"] },
+      "answer": {
+        "de": "Musterangabe: EC-Karte, Visa, Mastercard und kontaktloses Zahlen ab 1 €.",
+        "en": "Sample listing: debit, Visa, Mastercard, and contactless payments from €1."
+      }
+    },
+    {
+      "question": { "de": "Sortiment & Preise?", "en": "Products & prices?" },
+      "keywords": { "de": ["preis", "mate", "wasser", "snack", "kaffee", "brötchen"], "en": ["price", "drink", "water", "snack", "coffee"] },
+      "answer": {
+        "de": "Musterpreise: Mate & Limos ab 2,20 €, Wasser ab 1,50 €, Snacks ab 1,80 €, Kaffee to go ab 2,50 €.",
+        "en": "Sample prices: chilled drinks from €2.20, water from €1.50, snacks from €1.80, coffee to go from €2.50."
+      }
+    }
+  ]
+}

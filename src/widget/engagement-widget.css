@@ -1,0 +1,464 @@
+.ew-root {
+  --ew-bg: #121318;
+  --ew-surface: #1b1d24;
+  --ew-ink: #f4f3ef;
+  --ew-muted: #a6aab5;
+  --ew-border: rgba(244, 243, 239, 0.14);
+  --ew-accent: #25d366;
+  --ew-accent-ink: #08120c;
+  --ew-radius: 16px;
+  --ew-font: inherit;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 900;
+  font-family: var(--ew-font);
+  color: var(--ew-ink);
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+
+.ew-root *,
+.ew-root *::before,
+.ew-root *::after {
+  box-sizing: border-box;
+}
+
+/* Circular Launcher */
+.ew-fab {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ew-accent);
+  background: var(--ew-accent);
+  color: var(--ew-accent-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms ease;
+}
+
+.ew-fab:hover {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.34);
+}
+
+.ew-fab:active {
+  transform: scale(0.95);
+}
+
+.ew-fab:focus-visible,
+.ew-root button:focus-visible,
+.ew-root input:focus-visible,
+.ew-root select:focus-visible,
+.ew-root textarea:focus-visible,
+.ew-root a:focus-visible {
+  outline: 2.5px solid var(--ew-accent);
+  outline-offset: 2px;
+}
+
+.ew-fab-icon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ew-root.is-open .ew-fab-icon {
+  transform: rotate(90deg);
+}
+
+/* Panel */
+.ew-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 88px;
+  width: min(372px, calc(100vw - 24px));
+  max-height: min(560px, calc(100svh - 116px));
+  background: var(--ew-bg);
+  color: var(--ew-ink);
+  border: 1px solid var(--ew-border);
+  border-radius: var(--ew-radius);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.38);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.94);
+  transform-origin: bottom right;
+  transition:
+    opacity 220ms ease,
+    transform 300ms cubic-bezier(0.34, 1.36, 0.64, 1),
+    visibility 220ms ease;
+}
+
+.ew-root.is-open .ew-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.ew-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--ew-surface);
+  border-bottom: 1px solid var(--ew-border);
+}
+
+.ew-brand {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ew-brand strong {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ew-brand span {
+  font-size: 12px;
+  color: var(--ew-muted);
+}
+
+.ew-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--ew-border);
+  background: transparent;
+  color: var(--ew-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 200ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.ew-close:hover {
+  border-color: var(--ew-accent);
+  transform: rotate(90deg);
+}
+
+/* Tabs */
+.ew-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--ew-surface);
+  border-bottom: 1px solid var(--ew-border);
+}
+
+.ew-tab {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--ew-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.ew-tab.is-active {
+  color: var(--ew-ink);
+  border-bottom-color: var(--ew-accent);
+}
+
+/* Disclosure Banner */
+.ew-disclosure {
+  padding: 8px 14px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--ew-muted);
+  background: var(--ew-surface);
+  border-bottom: 1px solid var(--ew-border);
+}
+
+/* Body */
+.ew-view {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.ew-view.is-active {
+  display: flex;
+}
+
+/* Chat View */
+.ew-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 290px;
+}
+
+.ew-msg {
+  max-width: 88%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  animation: ewBubbleIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  word-wrap: break-word;
+}
+
+@keyframes ewBubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ew-msg.is-bot {
+  align-self: flex-start;
+  background: var(--ew-surface);
+  border: 1px solid var(--ew-border);
+  border-bottom-left-radius: 4px;
+}
+
+.ew-msg.is-user {
+  align-self: flex-end;
+  background: var(--ew-accent);
+  color: var(--ew-accent-ink);
+  font-weight: 500;
+  border-bottom-right-radius: 4px;
+}
+
+.ew-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 12px;
+}
+
+.ew-typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ew-muted);
+  display: block;
+  animation: ewBounce 1s infinite ease-in-out;
+}
+
+.ew-typing i:nth-child(2) { animation-delay: 0.14s; }
+.ew-typing i:nth-child(3) { animation-delay: 0.28s; }
+
+@keyframes ewBounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+
+.ew-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 10px;
+}
+
+.ew-chip {
+  appearance: none;
+  background: transparent;
+  color: var(--ew-ink);
+  border: 1px solid var(--ew-border);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.ew-chip:hover {
+  border-color: var(--ew-accent);
+  background: var(--ew-surface);
+}
+
+.ew-chat-input {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--ew-border);
+  background: var(--ew-surface);
+}
+
+.ew-chat-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--ew-border);
+  background: var(--ew-bg);
+  color: var(--ew-ink);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.ew-send-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--ew-accent);
+  color: var(--ew-accent-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ew-handoff-row {
+  padding: 0 12px 10px;
+  background: var(--ew-surface);
+}
+
+.ew-handoff-btn {
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  border: 1px dashed var(--ew-accent);
+  color: var(--ew-ink);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.ew-handoff-btn:hover {
+  background: var(--ew-bg);
+}
+
+/* WhatsApp Form View */
+.ew-form {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.ew-field {
+  display: grid;
+  gap: 4px;
+}
+
+.ew-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ew-muted);
+}
+
+.ew-field input,
+.ew-field select,
+.ew-field textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--ew-border);
+  background: var(--ew-surface);
+  color: var(--ew-ink);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.ew-field textarea {
+  resize: vertical;
+  min-height: 58px;
+}
+
+.ew-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ew-wa-preview {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px dashed var(--ew-border);
+  background: var(--ew-surface);
+  font-size: 11px;
+  color: var(--ew-muted);
+  white-space: pre-wrap;
+  max-height: 82px;
+  overflow-y: auto;
+}
+
+.ew-wa-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--ew-accent);
+  color: var(--ew-accent-ink);
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.ew-wa-link:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+@media (max-width: 520px) {
+  .ew-root {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .ew-panel {
+    right: 12px;
+    bottom: 76px;
+    width: calc(100vw - 24px);
+    max-height: calc(100svh - 92px);
+  }
+
+  .ew-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ew-fab,
+  .ew-fab-icon,
+  .ew-panel,
+  .ew-close,
+  .ew-msg,
+  .ew-typing i,
+  .ew-wa-link {
+    transition: none !important;
+    animation: none !important;
+  }
+}

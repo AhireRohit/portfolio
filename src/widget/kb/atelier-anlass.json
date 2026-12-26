@@ -1,0 +1,61 @@
+{
+  "businessName": "Atelier Anlass",
+  "industry": { "de": "Eventplanung · Köln (Konzept)", "en": "Event Studio · Cologne (Concept)" },
+  "actionLabel": { "de": "Event-Angebotsanfrage", "en": "Event quote inquiry" },
+  "showDateTime": true,
+  "theme": {
+    "bg": "var(--surface)",
+    "surface": "var(--bg)",
+    "ink": "var(--ink)",
+    "muted": "var(--muted)",
+    "border": "var(--line)",
+    "accent": "var(--gold)",
+    "accentInk": "#160f14",
+    "radius": "14px",
+    "font": "var(--font-sans)"
+  },
+  "greeting": {
+    "de": "Herzlich willkommen bei Atelier Anlass (Demo). Ich beantworte Fragen zu Formaten, Beispielbudgets und optionalen Modulen.",
+    "en": "Welcome to Atelier Anlass (demo). Ask about event formats, sample budget ranges, or optional modules."
+  },
+  "services": [
+    { "de": "Hochzeit planen", "en": "Wedding planning" },
+    { "de": "Firmen-Event / Sommerfest", "en": "Corporate event / gathering" },
+    { "de": "Gala / Kulturabend", "en": "Gala / cultural evening" },
+    { "de": "Private Dinner", "en": "Private dinner" }
+  ],
+  "faqs": [
+    {
+      "question": { "de": "Wie hoch ist der Budgetrahmen?", "en": "What is the budget range?" },
+      "keywords": { "de": ["preis", "budget", "kosten", "euro", "rechner", "gäste"], "en": ["price", "budget", "cost", "guests", "estimate"] },
+      "answer": {
+        "de": "Der Demo-Budgetrechner nutzt unverbindliche Richtwerte pro Gast (Hochzeit 145 €, Firmen-Event 110 €, Gala 175 €, Private Dinner 130 €) plus optionale Module. Keine verbindlichen Angebote.",
+        "en": "The demo estimator uses illustrative per-guest rates (Wedding €145, Corporate €110, Gala €175, Private dinner €130) plus optional modules."
+      }
+    },
+    {
+      "question": { "de": "Welche Module gibt es?", "en": "Which optional modules exist?" },
+      "keywords": { "de": ["modul", "blumen", "floral", "musik", "dj", "licht", "foto", "fotografie"], "en": ["module", "addon", "floral", "music", "dj", "light", "photo"] },
+      "answer": {
+        "de": "Optionale Demo-Module: Floraldesign & Kerzen, Live-Musik / DJ, Lichtkonzept und Editorial-Fotografie.",
+        "en": "Optional demo modules: florals & candles, live music / DJ, lighting design, and editorial photography."
+      }
+    },
+    {
+      "question": { "de": "Welche Gästezahlen?", "en": "What guest counts?" },
+      "keywords": { "de": ["gäste", "personen", "wie viele", "größe", "kapazität"], "en": ["guests", "people", "how many", "size", "capacity"] },
+      "answer": {
+        "de": "Der interaktive Rechner deckt Musterkonzepte von 20 bis 300 Gästen ab.",
+        "en": "The interactive estimator covers sample concepts from 20 to 300 guests."
+      }
+    },
+    {
+      "question": { "de": "Ist der Termin noch frei?", "en": "Is my date available?" },
+      "keywords": { "de": ["frei", "termin", "verfügbar", "buchen", "datum"], "en": ["available", "date", "book", "open"] },
+      "answer": {
+        "de": "Atelier Anlass ist eine fiktive Konzept-Demo — echte Terminverfügbarkeit wird hier nicht geprüft.",
+        "en": "Atelier Anlass is a fictional concept demo — real date availability is not checked here."
+      }
+    }
+  ]
+}

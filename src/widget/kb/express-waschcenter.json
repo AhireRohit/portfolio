@@ -1,0 +1,61 @@
+{
+  "businessName": "Express Waschcenter",
+  "industry": { "de": "Wäscherei & Reinigung · Hamburg", "en": "Laundry & Dry Cleaning · Hamburg" },
+  "actionLabel": { "de": "Service-Anfrage", "en": "Service inquiry" },
+  "showDateTime": true,
+  "theme": {
+    "bg": "var(--surface)",
+    "surface": "var(--bg)",
+    "ink": "var(--ink)",
+    "muted": "var(--ink-soft)",
+    "border": "var(--line)",
+    "accent": "var(--accent)",
+    "accentInk": "#ffffff",
+    "radius": "16px",
+    "font": "var(--font-sans)"
+  },
+  "greeting": {
+    "de": "Willkommen beim Demo-Assistenten von Express Waschcenter. Fragen Sie nach Öffnungszeiten, Leistungen oder Anfahrt!",
+    "en": "Welcome to the Express Waschcenter demo assistant. Ask about opening hours, services, or directions!"
+  },
+  "services": [
+    { "de": "Komplettservice (Waschen, Trocknen, Legen)", "en": "Full service (wash, dry, fold)" },
+    { "de": "Chemische Textilreinigung", "en": "In-house dry cleaning" },
+    { "de": "Spezialpflege / Heißmangel", "en": "Specialty care / rotary press" },
+    { "de": "Gewerbe- & Hol-/Bringservice", "en": "Commercial & pickup service" }
+  ],
+  "faqs": [
+    {
+      "question": { "de": "Öffnungszeiten?", "en": "Opening hours?" },
+      "keywords": { "de": ["öffnungszeiten", "geöffnet", "wann", "uhr", "samstag", "sonntag", "heute"], "en": ["hours", "open", "time", "saturday", "sunday", "today"] },
+      "answer": {
+        "de": "Laut offizieller Website (express-waschcenter.de): Montag bis Samstag 08:00–18:00 Uhr. Sonntags und an Feiertagen geschlossen.",
+        "en": "Per the official website (express-waschcenter.de): Monday to Saturday 08:00–18:00. Closed Sundays and public holidays."
+      }
+    },
+    {
+      "question": { "de": "Welche Leistungen gibt es?", "en": "What services do you offer?" },
+      "keywords": { "de": ["leistung", "service", "wäsche", "anzug", "reinigung", "mangel", "leder", "gardinen", "teppich"], "en": ["service", "wash", "suit", "clean", "press", "leather", "curtain", "carpet"] },
+      "answer": {
+        "de": "Verifizierte Leistungen: Komplettservice (Waschen, Trocknen, Legen), chemische Textilreinigung vor Ort, Heißmangel, Leder-, Gardinen- & Teppichreinigung sowie Gewerbe-/Hotelservice.",
+        "en": "Verified services: full wash-dry-fold service, in-house dry cleaning, rotary press, leather/curtain/carpet care, and commercial/hotel pickup."
+      }
+    },
+    {
+      "question": { "de": "Wo befindet sich die Wäscherei?", "en": "Where are you located?" },
+      "keywords": { "de": ["adresse", "wo", "anfahrt", "weg", "hauptbahnhof", "hansaplatz", "maps"], "en": ["address", "where", "location", "directions", "station", "maps"] },
+      "answer": {
+        "de": "Zimmerpforte 4–6 (Ecke Hansaplatz), 20099 Hamburg — ca. 5 Gehminuten vom Hamburger Hauptbahnhof.",
+        "en": "Zimmerpforte 4–6 (corner Hansaplatz), 20099 Hamburg — approx. 5-minute walk from Hamburg Central Station."
+      }
+    },
+    {
+      "question": { "de": "Was kostet es?", "en": "How much does it cost?" },
+      "keywords": { "de": ["preis", "kosten", "euro", "tarif", "angebot"], "en": ["price", "cost", "how much", "rate", "quote"] },
+      "answer": {
+        "de": "In dieser Demo sind keine verbindlichen Preise hinterlegt. Konkrete Auskünfte erhalten Sie telefonisch unter 040 280 46 55 oder direkt vor Ort.",
+        "en": "No binding prices are stored in this demo. Please call 040 280 46 55 or check in store for exact rates."
+      }
+    }
+  ]
+}

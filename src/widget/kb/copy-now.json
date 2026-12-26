@@ -1,0 +1,61 @@
+{
+  "businessName": "Copy now!",
+  "industry": { "de": "Copyshop & Druckerei · Leipzig", "en": "Print Shop · Leipzig" },
+  "actionLabel": { "de": "Druck-Angebotsanfrage (Demo)", "en": "Print quote request (demo)" },
+  "showDateTime": false,
+  "theme": {
+    "bg": "var(--surface)",
+    "surface": "var(--bg)",
+    "ink": "var(--ink)",
+    "muted": "var(--ink-soft)",
+    "border": "var(--ink)",
+    "accent": "var(--cyan)",
+    "accentInk": "#ffffff",
+    "radius": "4px",
+    "font": "var(--font-sans)"
+  },
+  "greeting": {
+    "de": "Hallo! Fragen Sie nach Öffnungszeiten, Abschlussarbeiten, Großformatdruck oder dem Kalkulator.",
+    "en": "Hello! Ask about opening hours, thesis binding, large-format prints, or the quote calculator."
+  },
+  "services": [
+    { "de": "Flyer / Infoblatt drucken", "en": "Flyer / handout printing" },
+    { "de": "Abschlussarbeit binden", "en": "Thesis binding" },
+    { "de": "Poster / Plan (A3–A0)", "en": "Poster / plan (A3–A0)" },
+    { "de": "Visitenkarten / Stempel / Passbilder", "en": "Cards / stamps / ID photos" }
+  ],
+  "faqs": [
+    {
+      "question": { "de": "Öffnungszeiten?", "en": "Opening hours?" },
+      "keywords": { "de": ["öffnungszeiten", "wann", "samstag", "sonntag", "geöffnet"], "en": ["hours", "open", "saturday", "sunday"] },
+      "answer": {
+        "de": "Mo–Fr 09:00–17:00 Uhr, Samstag 11:00–16:00 Uhr. Sonntag geschlossen.",
+        "en": "Mon–Fri 09:00–17:00, Saturday 11:00–16:00. Closed Sundays."
+      }
+    },
+    {
+      "question": { "de": "Abschlussarbeiten?", "en": "Thesis binding?" },
+      "keywords": { "de": ["abschlussarbeit", "bachelor", "master", "bindung", "hardcover", "spiral", "prägung"], "en": ["thesis", "binding", "hardcover", "spiral", "dissertation"] },
+      "answer": {
+        "de": "Laut copy-now.de gibt es Sofort-Service ohne Anmeldung mit Spiral-, Softcover- und Hardcover-Bindung inkl. Prägung.",
+        "en": "Per copy-now.de: walk-in express thesis service with spiral, softcover, and hardcover binding plus embossing."
+      }
+    },
+    {
+      "question": { "de": "Sind die Rechnerpreise verbindlich?", "en": "Are calculator prices binding?" },
+      "keywords": { "de": ["preis", "kosten", "rechner", "kalkulator", "verbindlich", "angebot"], "en": ["price", "cost", "calculator", "binding", "quote"] },
+      "answer": {
+        "de": "Nein — der Kalkulator auf dieser Seite zeigt rein illustrative Richtwerte (1–250 Stück) ohne Datenübertragung. Verbindliche Preise gibt es auf copy-now.de oder unter 0341 58153950.",
+        "en": "No — the calculator shows illustrative local estimates (1–250 qty). Confirm binding prices on copy-now.de or call 0341 58153950."
+      }
+    },
+    {
+      "question": { "de": "Wo liegt der Copyshop?", "en": "Where are you located?" },
+      "keywords": { "de": ["adresse", "wo", "mozart", "albertina", "eingang"], "en": ["address", "where", "location", "library"] },
+      "answer": {
+        "de": "Mozartstraße 6 (Eingang: Ferdinand-Rhode-Straße 7), 04107 Leipzig — gegenüber der UB Albertina.",
+        "en": "Mozartstraße 6 (entrance: Ferdinand-Rhode-Straße 7), 04107 Leipzig — opposite UB Albertina library."
+      }
+    }
+  ]
+}

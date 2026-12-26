@@ -1,0 +1,61 @@
+{
+  "businessName": "EISEN & ATEM",
+  "industry": { "de": "Kraftstudio · Berlin (Konzept)", "en": "Strength Studio · Berlin (Concept)" },
+  "actionLabel": { "de": "Probetraining / Tarif-Anfrage", "en": "Trial / membership inquiry" },
+  "showDateTime": true,
+  "theme": {
+    "bg": "var(--surface)",
+    "surface": "var(--bg)",
+    "ink": "var(--ink)",
+    "muted": "var(--muted)",
+    "border": "var(--line)",
+    "accent": "var(--accent)",
+    "accentInk": "#ffffff",
+    "radius": "6px",
+    "font": "var(--font-sans)"
+  },
+  "greeting": {
+    "de": "Willkommen im Demo-Assistenten von EISEN & ATEM. Fragen Sie nach Kursen, Muster-Tarifen oder Trainingszeiten.",
+    "en": "Welcome to the EISEN & ATEM demo assistant. Ask about classes, sample memberships, or hours."
+  },
+  "services": [
+    { "de": "Probetraining anfragen", "en": "Request trial session" },
+    { "de": "Open Gym (59 €/Monat Muster)", "en": "Open Gym (€59/mo sample)" },
+    { "de": "Athletes (95 €/Monat Muster)", "en": "Athletes (€95/mo sample)" },
+    { "de": "Coaching+ (149 €/Monat Muster)", "en": "Coaching+ (€149/mo sample)" }
+  ],
+  "faqs": [
+    {
+      "question": { "de": "Was kostet die Mitgliedschaft?", "en": "What does membership cost?" },
+      "keywords": { "de": ["preis", "kosten", "tarif", "mitgliedschaft", "jahresabo", "rabatt"], "en": ["price", "cost", "membership", "plan", "annual", "discount"] },
+      "answer": {
+        "de": "Musterpreise dieser Demo: Open Gym 59 €/Monat, Athletes 95 €/Monat, Coaching+ 149 €/Monat. Bei jährlicher Zahlung sind 15 % Beispielrabatt im Rechner hinterlegt.",
+        "en": "Demo sample rates: Open Gym €59/mo, Athletes €95/mo, Coaching+ €149/mo. Annual billing applies a 15% sample discount."
+      }
+    },
+    {
+      "question": { "de": "Welche Kurse gibt es?", "en": "Which classes are offered?" },
+      "keywords": { "de": ["kurs", "kraft", "hiit", "mobility", "olympic", "training", "plan"], "en": ["class", "strength", "hiit", "mobility", "olympic", "schedule"] },
+      "answer": {
+        "de": "Muster-Kursplan: Barbell Foundation, Metcon Engine, Atem & Gelenke, Olympic Lifting, Sled & Carry Lab sowie Sunday Reset Prep (max. 10 Personen pro Kurs).",
+        "en": "Sample schedule: Barbell Foundation, Metcon Engine, Breath & Joints, Olympic Lifting, Sled & Carry Lab, and Sunday Reset Prep (max 10 per class)."
+      }
+    },
+    {
+      "question": { "de": "Öffnungszeiten?", "en": "Opening hours?" },
+      "keywords": { "de": ["öffnungszeiten", "wann", "uhr", "geöffnet", "sonntag"], "en": ["hours", "open", "time", "sunday"] },
+      "answer": {
+        "de": "Musterzeiten dieser Konzept-Demo: Montag bis Samstag 06:00–22:00 Uhr.",
+        "en": "Sample concept hours: Monday to Saturday 06:00–22:00."
+      }
+    },
+    {
+      "question": { "de": "Ist das ein echtes Studio?", "en": "Is this a real gym?" },
+      "keywords": { "de": ["echt", "demo", "konzept", "buchung", "termin"], "en": ["real", "demo", "concept", "booking", "availability"] },
+      "answer": {
+        "de": "Nein — EISEN & ATEM ist ein eigenständiges Portfolio-Konzept mit Musterdaten. Es werden keine echten Termine oder Zahlungen verwaltet.",
+        "en": "No — EISEN & ATEM is a standalone portfolio concept with sample data. No real appointments or payments exist."
+      }
+    }
+  ]
+}

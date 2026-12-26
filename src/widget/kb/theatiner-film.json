@@ -1,0 +1,60 @@
+{
+  "businessName": "Theatiner Filmtheater",
+  "industry": { "de": "Programmkino · München", "en": "Arthouse Cinema · Munich" },
+  "actionLabel": { "de": "Kino-Anfrage (Demo)", "en": "Cinema inquiry (demo)" },
+  "showDateTime": true,
+  "theme": {
+    "bg": "var(--surface)",
+    "surface": "var(--surface-raised)",
+    "ink": "var(--ivory)",
+    "muted": "var(--muted)",
+    "border": "var(--line)",
+    "accent": "var(--brass)",
+    "accentInk": "#0d0c0b",
+    "radius": "6px",
+    "font": "var(--font-sans)"
+  },
+  "greeting": {
+    "de": "Willkommen im Demo-Chat des Theatiner Filmtheaters. Fragen Sie zu Öffnungszeiten, OV/OmU oder dem echten Programm!",
+    "en": "Welcome to the Theatiner Filmtheater demo chat. Ask about opening hours, OV/OmU screenings, or the official program!"
+  },
+  "services": [
+    { "de": "Frage zum Spielplan", "en": "Schedule question" },
+    { "de": "Gruppen- / Sondervorstellung", "en": "Group / private screening" },
+    { "de": "Allgemeine Info", "en": "General inquiry" }
+  ],
+  "faqs": [
+    {
+      "question": { "de": "Öffnungszeiten?", "en": "Opening hours?" },
+      "keywords": { "de": ["öffnungszeiten", "wann", "sonntag", "kasse", "geöffnet"], "en": ["hours", "open", "sunday", "box office"] },
+      "answer": {
+        "de": "Laut theatiner-film.de: Mo–Sa 16:00–22:00 Uhr, Sonntag 11:00–22:00 Uhr.",
+        "en": "Per theatiner-film.de: Mon–Sat 16:00–22:00, Sunday 11:00–22:00."
+      }
+    },
+    {
+      "question": { "de": "Ist der Spielplan echt?", "en": "Is the schedule real?" },
+      "keywords": { "de": ["spielplan", "film", "echt", "muster", "programm", "tickets"], "en": ["schedule", "film", "real", "sample", "program", "tickets"] },
+      "answer": {
+        "de": "Nein — die gezeigten Filmtitel und Zeiten auf dieser Demo-Seite sind fiktive Musterdaten. Das aktuelle Programm finden Sie unter theatiner-film.de.",
+        "en": "No — the film titles and times on this demo page are fictional sample data. Visit theatiner-film.de for the real program."
+      }
+    },
+    {
+      "question": { "de": "Wo ist das Kino?", "en": "Where is the cinema?" },
+      "keywords": { "de": ["adresse", "wo", "theatiner", "passage", "anfahrt"], "en": ["address", "where", "location", "directions"] },
+      "answer": {
+        "de": "Theatinerstraße 32 (Theatinerpassage), 80333 München. Telefon: 089 223183.",
+        "en": "Theatinerstraße 32 (Theatinerpassage), 80333 Munich. Phone: 089 223183."
+      }
+    },
+    {
+      "question": { "de": "Zeigen Sie OV/OmU?", "en": "Do you screen OV/subtitled?" },
+      "keywords": { "de": ["ov", "omu", "original", "untertitel", "englisch"], "en": ["ov", "omu", "original", "subtitle", "english"] },
+      "answer": {
+        "de": "Ja — das Theatiner zeigt schwerpunktmäßig internationale Spiel-, Dokumentar- und Kunstfilme überwiegend in Originalfassung mit Untertiteln.",
+        "en": "Yes — Theatiner focuses on international fiction, documentary, and art films primarily in original version with subtitles."
+      }
+    }
+  ]
+}

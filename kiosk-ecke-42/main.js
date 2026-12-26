@@ -1,4 +1,8 @@
 import { initPreferences, applyTranslations } from '../src/preferences.js';
+import { initEngagementWidget } from '../src/widget/engagement-widget.js';
+import widgetKb from '../src/widget/kb/kiosk-ecke-42.json';
+
+initEngagementWidget(widgetKb);
 
 const I18N = {
   de: {

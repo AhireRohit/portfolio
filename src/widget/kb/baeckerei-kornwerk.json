@@ -1,0 +1,53 @@
+{
+  "businessName": "Bäckerei Kornwerk",
+  "industry": { "de": "Handwerksbäckerei (Konzept)", "en": "Artisan Bakery (Concept)" },
+  "actionLabel": { "de": "Vorbestellungs-Anfrage (Demo)", "en": "Pre-order inquiry (demo)" },
+  "showDateTime": true,
+  "theme": {
+    "bg": "var(--surface)",
+    "surface": "var(--bg)",
+    "ink": "var(--ink)",
+    "muted": "var(--muted)",
+    "border": "var(--line)",
+    "accent": "var(--accent)",
+    "accentInk": "#1a130e",
+    "radius": "12px",
+    "font": "var(--font-sans)"
+  },
+  "greeting": {
+    "de": "Guten Morgen! Fragen Sie nach Sauerteig-Sorten, Ofenzeiten oder Musterpreisen.",
+    "en": "Good morning! Ask about sourdough loaves, oven times, or sample counter prices."
+  },
+  "services": [
+    { "de": "Brot / Sauerteig anfragen", "en": "Sourdough loaf inquiry" },
+    { "de": "Brötchen- / Frühstücksplatte", "en": "Rolls / breakfast box" },
+    { "de": "Feingebäck / Croissants", "en": "Pastries / croissants" },
+    { "de": "Allgemeine Frage", "en": "General inquiry" }
+  ],
+  "faqs": [
+    {
+      "question": { "de": "Wann kommt es aus dem Ofen?", "en": "Oven schedule?" },
+      "keywords": { "de": ["ofen", "wann", "warm", "zeitplan", "frisch", "morgens"], "en": ["oven", "when", "warm", "schedule", "fresh", "morning"] },
+      "answer": {
+        "de": "Beispiel-Backplan: 06:30 Brötchen & Laugen, 07:45 Croissants, 09:30 Bauernlaib & Dinkel-Sauerteig, 12:00 Baguette & Focaccia.",
+        "en": "Sample bake schedule: 06:30 rolls & pretzels, 07:45 croissants, 09:30 sourdough loaves, 12:00 baguette & focaccia."
+      }
+    },
+    {
+      "question": { "de": "Beispielpreise?", "en": "Sample prices?" },
+      "keywords": { "de": ["preis", "kosten", "brot", "croissant", "kaffee", "brötchen"], "en": ["price", "cost", "bread", "croissant", "coffee", "roll"] },
+      "answer": {
+        "de": "Musterpreise: Bauernlaib 5,40 €, Dinkel-Saatenbrot 5,90 €, Weizenbrötchen 0,65 €, Butter-Croissant 2,30 €, Flat White 3,90 €.",
+        "en": "Sample prices: country loaf €5.40, spelt seed bread €5.90, roll €0.65, butter croissant €2.30, flat white €3.90."
+      }
+    },
+    {
+      "question": { "de": "Gibt es Vorbestellungen?", "en": "Can I pre-order?" },
+      "keywords": { "de": ["vorbestell", "bestellen", "reservier", "catering"], "en": ["preorder", "order", "reserve", "catering"] },
+      "answer": {
+        "de": "Dies ist eine Portfolio-Demo ohne aktives Bestellsystem. Im WhatsApp-Tab können Sie eine Beispiel-Anfrage testen.",
+        "en": "This is a portfolio demo with no live ordering system. You can test a sample inquiry in the WhatsApp tab."
+      }
+    }
+  ]
+}

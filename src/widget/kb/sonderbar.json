@@ -1,0 +1,61 @@
+{
+  "businessName": "SonderBar",
+  "industry": { "de": "Cocktailbar · Dresden", "en": "Cocktail Bar · Dresden" },
+  "actionLabel": { "de": "Tasting- / Bar-Anfrage (Demo)", "en": "Tasting / bar inquiry (demo)" },
+  "showDateTime": true,
+  "theme": {
+    "bg": "var(--surface)",
+    "surface": "var(--bg)",
+    "ink": "var(--cream)",
+    "muted": "var(--muted)",
+    "border": "var(--line)",
+    "accent": "var(--gold)",
+    "accentInk": "#0b1512",
+    "radius": "14px",
+    "font": "var(--font-sans)"
+  },
+  "greeting": {
+    "de": "Guten Abend! Fragen Sie nach Öffnungszeiten, Whisky-Tastings oder der SonderBar-Adresse.",
+    "en": "Good evening! Ask about opening hours, whisky tastings, or SonderBar location details."
+  },
+  "services": [
+    { "de": "Tisch-Anfrage (Demo)", "en": "Table inquiry (demo)" },
+    { "de": "Whisky- / Spirituosen-Tasting", "en": "Whisky / spirits tasting" },
+    { "de": "Cocktailkurs (Akademie)", "en": "Cocktail class (Akademie)" },
+    { "de": "Frage zur Barkarte", "en": "Menu question" }
+  ],
+  "faqs": [
+    {
+      "question": { "de": "Öffnungszeiten?", "en": "Opening hours?" },
+      "keywords": { "de": ["öffnungszeiten", "wann", "sonntag", "freitag", "samstag", "nachts"], "en": ["hours", "open", "sunday", "friday", "saturday", "late"] },
+      "answer": {
+        "de": "Laut sonderbar.de: Mo–Do 18:00–00:00 Uhr, Fr & Sa 18:00–02:00 Uhr. Sonntag geschlossen.",
+        "en": "Per sonderbar.de: Mon–Thu 18:00–00:00, Fri & Sat 18:00–02:00. Closed Sundays."
+      }
+    },
+    {
+      "question": { "de": "Sind die Drinkpreise echt?", "en": "Are drink prices real?" },
+      "keywords": { "de": ["preis", "karte", "cocktail", "whisky", "alkoholfrei", "muster"], "en": ["price", "menu", "cocktail", "whisky", "zero", "mocktail", "sample"] },
+      "answer": {
+        "de": "Die Drinks und Preise in dieser Demo sind fiktive Musterdaten. Die echte, sehr umfangreiche Karte führt die Bar direkt vor Ort.",
+        "en": "Drinks and prices shown in this demo are fictional sample data. The real expansive menu is served on site."
+      }
+    },
+    {
+      "question": { "de": "Gibt es Tastings?", "en": "Do you offer tastings?" },
+      "keywords": { "de": ["tasting", "kurs", "akademie", "whisky", "seminar"], "en": ["tasting", "class", "academy", "whisky", "workshop"] },
+      "answer": {
+        "de": "Ja — laut öffentlichen Angaben veranstaltet die SonderBar Whisky- und Spirituosen-Tastings sowie Cocktailkurse (SonderBar Akademie). Termine stehen auf sonderbar.de.",
+        "en": "Yes — SonderBar hosts whisky/spirits tastings and cocktail classes (SonderBar Akademie). Check sonderbar.de for real dates."
+      }
+    },
+    {
+      "question": { "de": "Adresse & Kontakt?", "en": "Address & contact?" },
+      "keywords": { "de": ["adresse", "wo", "telefon", "email", "anfahrt"], "en": ["address", "where", "phone", "email", "directions"] },
+      "answer": {
+        "de": "Würzburger Str. 40, 01187 Dresden · Tel: +49 351 471 95 95 · E-Mail: info@sonderbar.de.",
+        "en": "Würzburger Str. 40, 01187 Dresden · Phone: +49 351 471 95 95 · Email: info@sonderbar.de."
+      }
+    }
+  ]
+}

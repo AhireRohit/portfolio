@@ -1,4 +1,8 @@
 import { initPreferences, applyTranslations } from '../src/preferences.js';
+import { initEngagementWidget } from '../src/widget/engagement-widget.js';
+import widgetKb from '../src/widget/kb/express-waschcenter.json';
+
+initEngagementWidget(widgetKb);
 
 const OPEN_HOUR = 8;
 const CLOSE_HOUR = 18;

@@ -17,7 +17,7 @@ export const SITE_CONFIG = {
   githubUrl: 'https://github.com/AhireRohit',
   linkedinUrl: '', // e.g. 'https://linkedin.com/in/your-handle'
   contactEmail: '', // e.g. 'hello@yourdomain.com'
-  whatsappNumber: '', // e.g. '491701234567' (digits only, international format)
+  whatsappNumber: '4915510482913', // +49 15510482913
   bookingUrl: '', // e.g. 'https://cal.com/yourname'
   resumeUrl: '', // e.g. './resume.pdf' (place PDF inside public/)
 };

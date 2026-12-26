@@ -1,4 +1,8 @@
 import { initPreferences, applyTranslations } from '../src/preferences.js';
+import { initEngagementWidget } from '../src/widget/engagement-widget.js';
+import widgetKb from '../src/widget/kb/copy-now.json';
+
+initEngagementWidget(widgetKb);
 
 const MIN_QTY = 1;
 const MAX_QTY = 250;

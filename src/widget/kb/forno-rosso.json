@@ -1,0 +1,52 @@
+{
+  "businessName": "FORNO ROSSO",
+  "industry": { "de": "Holzofen-Pizzeria (Konzept)", "en": "Wood-Fired Pizzeria (Concept)" },
+  "actionLabel": { "de": "Tisch- / Pizza-Anfrage (Demo)", "en": "Table / pizza inquiry (demo)" },
+  "showDateTime": true,
+  "theme": {
+    "bg": "var(--surface)",
+    "surface": "var(--bg)",
+    "ink": "var(--ink)",
+    "muted": "var(--muted)",
+    "border": "var(--line)",
+    "accent": "var(--red)",
+    "accentInk": "#ffffff",
+    "radius": "10px",
+    "font": "var(--font-sans)"
+  },
+  "greeting": {
+    "de": "Ciao! Fragen Sie nach der Muster-Speisekarte, dem Pizza-Konfigurator oder vegetarischen Optionen.",
+    "en": "Ciao! Ask about the sample pizza menu, topping builder, or vegetarian options."
+  },
+  "services": [
+    { "de": "Tischanfrage (Demo)", "en": "Table inquiry (demo)" },
+    { "de": "Pizza zum Abholen (Demo)", "en": "Pickup inquiry (demo)" },
+    { "de": "Gruppen- / Event-Anfrage", "en": "Group / event inquiry" }
+  ],
+  "faqs": [
+    {
+      "question": { "de": "Pizza-Preise?", "en": "Pizza prices?" },
+      "keywords": { "de": ["preis", "kosten", "margherita", "diavola", "tartufo", "karte"], "en": ["price", "cost", "margherita", "diavola", "menu"] },
+      "answer": {
+        "de": "Musterkarte: Margherita DOC 11,50 €, Diavola 14,50 €, Tartufo Bianca 15,90 €, Quattro Formaggi 13,90 €, Ortolana 13,50 €, Tiramisu 6,90 €.",
+        "en": "Sample menu: Margherita DOC €11.50, Diavola €14.50, Tartufo Bianca €15.90, Quattro Formaggi €13.90, Ortolana €13.50, Tiramisu €6.90."
+      }
+    },
+    {
+      "question": { "de": "Vegetarische Optionen?", "en": "Vegetarian options?" },
+      "keywords": { "de": ["vegetarisch", "vegi", "fleischlos", "käse", "ortolana"], "en": ["vegetarian", "veggie", "meatless", "cheese", "ortolana"] },
+      "answer": {
+        "de": "Ja — im Beispielangebot finden Sie Margherita DOC, Ortolana, Tartufo Bianca und Quattro Formaggi, sowie individuelle Beläge im Konfigurator.",
+        "en": "Yes — sample vegetarian options include Margherita DOC, Ortolana, Tartufo Bianca, Quattro Formaggi, plus custom toppings in the builder."
+      }
+    },
+    {
+      "question": { "de": "Wie funktioniert der Konfigurator?", "en": "How does the builder work?" },
+      "keywords": { "de": ["konfigurator", "selbst", "belegen", "belag", "topping", "basis"], "en": ["builder", "custom", "topping", "base"] },
+      "answer": {
+        "de": "Wählen Sie Basis (Rossa 8,90 € oder Bianca 9,90 € Musterpreis) und beliebige Beläge — der Preis wird sofort lokal im Browser berechnet.",
+        "en": "Choose a base (Rossa €8.90 or Bianca €9.90 sample price) and toppings — the total updates immediately in your browser."
+      }
+    }
+  ]
+}

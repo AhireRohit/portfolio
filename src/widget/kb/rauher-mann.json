@@ -1,0 +1,61 @@
+{
+  "businessName": "Gasthaus zum Rauhen Mann",
+  "industry": { "de": "Badische Küche · Freiburg", "en": "Regional Restaurant · Freiburg" },
+  "actionLabel": { "de": "Tischanfrage (Demo)", "en": "Table inquiry (demo)" },
+  "showDateTime": true,
+  "theme": {
+    "bg": "var(--surface)",
+    "surface": "var(--bg)",
+    "ink": "var(--ink)",
+    "muted": "var(--ink-soft)",
+    "border": "var(--line)",
+    "accent": "var(--accent)",
+    "accentInk": "#ffffff",
+    "radius": "10px",
+    "font": "var(--font-sans)"
+  },
+  "greeting": {
+    "de": "Grüß Gott! Stellen Sie mir Fragen zu Öffnungszeiten, Speisekarte, Tagesgerichten oder Reservierung.",
+    "en": "Welcome! Ask about opening hours, verified dishes, daily specials, or reservations."
+  },
+  "services": [
+    { "de": "Tischanfrage (2 Personen)", "en": "Table inquiry (2 guests)" },
+    { "de": "Tischanfrage (4 Personen)", "en": "Table inquiry (4 guests)" },
+    { "de": "Gruppenanfrage", "en": "Group table inquiry" },
+    { "de": "Allgemeine Frage zur Karte", "en": "Menu question" }
+  ],
+  "faqs": [
+    {
+      "question": { "de": "Öffnungszeiten?", "en": "Opening hours?" },
+      "keywords": { "de": ["öffnungszeiten", "geöffnet", "küche", "montag", "ruhetag", "sonntag"], "en": ["hours", "open", "kitchen", "monday", "closed", "sunday"] },
+      "answer": {
+        "de": "Di–Sa 12:00–22:00 Uhr (Küche bis 21:15), So 12:00–17:00 Uhr (Küche bis 15:30). Montag ist Ruhetag.",
+        "en": "Tue–Sat 12:00–22:00 (kitchen until 21:15), Sun 12:00–17:00 (kitchen until 15:30). Closed Mondays."
+      }
+    },
+    {
+      "question": { "de": "Preise & Speisekarte?", "en": "Menu & prices?" },
+      "keywords": { "de": ["preis", "speisekarte", "flammkuchen", "käsespätzle", "dreierlei", "vegetarisch", "dessert", "apfelküchle"], "en": ["price", "menu", "flammkuchen", "spätzle", "vegetarian", "dessert", "dishes"] },
+      "answer": {
+        "de": "Abgeglichen mit rauher-mann.de/speisekarte/: z. B. Flammkuchen Badische Art 13,90 €, Käsespätzle 17,90 €, Badisches Dreierlei 18,90 €, Apfelküchle 8,90 €. Änderungen vor Ort vorbehalten.",
+        "en": "Cross-checked with rauher-mann.de/speisekarte/: e.g. Flammkuchen Baden style €13.90, cheese spätzle €17.90, Badisches Dreierlei €18.90, Apfelküchle €8.90. Subject to change."
+      }
+    },
+    {
+      "question": { "de": "Wie reserviere ich?", "en": "How do I reserve?" },
+      "keywords": { "de": ["reservier", "tisch", "buchen", "telefon", "anrufen", "email"], "en": ["reserve", "table", "book", "phone", "call", "email"] },
+      "answer": {
+        "de": "Der reale Betrieb nimmt Reservierungen telefonisch unter 0761 35697 oder per E-Mail (rauhermann@arcor.de) entgegen. Diese Demo prüft keine freien Tische.",
+        "en": "The real restaurant accepts reservations by phone (0761 35697) or email (rauhermann@arcor.de). This demo does not check live table availability."
+      }
+    },
+    {
+      "question": { "de": "Tagesgerichte?", "en": "Daily specials?" },
+      "keywords": { "de": ["tagesgericht", "leberle", "fisch", "ochsenfleisch", "dienstag", "freitag", "samstag"], "en": ["daily", "special", "fish", "tuesday", "friday", "saturday"] },
+      "answer": {
+        "de": "Traditionelle Wochentage: Dienstag (Zieschdig) Leberle, Freitag (Fridig) Fischgericht, Samstag (Samschdig) Ochsenfleisch.",
+        "en": "Weekly classics: Tuesday Leberle, Friday fish dish, Saturday Ochsenfleisch."
+      }
+    }
+  ]
+}
