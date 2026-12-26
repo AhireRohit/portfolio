@@ -30,6 +30,10 @@
   --blue-08: rgba(82, 127, 255, 0.08);
   --amber: #f2a154;
   --green: #38c793;
+  --whatsapp: #25d366;
+  --whatsapp-hover: #20c45e;
+  --whatsapp-ink: #072010;
+  --whatsapp-shadow: rgba(0, 0, 0, 0.36);
   --font-display: 'Syne', sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -593,7 +597,7 @@ h2 {
   z-index: 2;
   border-top: 1px solid var(--line);
   background: var(--bg);
-  padding: 20px clamp(20px, 5vw, 56px);
+  padding: 20px 88px 20px clamp(20px, 5vw, 56px);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -714,9 +718,70 @@ h2 {
   .about-portrait-wrap { max-width: 100%; }
   .mock-table-row { grid-template-columns: 64px 1fr 80px; }
   .mock-table-row .mock-status { display: none; }
-  .cine-footer { padding: 20px 16px; }
+  .cine-footer { padding: 20px 16px 84px; }
+  .wa-float { right: 16px; bottom: 16px; }
+}
+
+/* Floating WhatsApp button (main portfolio only) */
+.wa-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--whatsapp);
+  color: var(--whatsapp-ink);
+  text-decoration: none;
+  box-shadow: 0 8px 24px var(--whatsapp-shadow);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+}
+.wa-float-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+.wa-float-label {
+  position: absolute;
+  right: 56px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--surface-solid);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+  box-shadow: 0 8px 20px var(--whatsapp-shadow);
+  clip-path: inset(0 0 0 100% round 999px);
+  transition: clip-path 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wa-float:hover,
+.wa-float:focus-visible {
+  background: var(--whatsapp-hover);
+  transform: scale(1.06);
+}
+.wa-float:hover .wa-float-label,
+.wa-float:focus-visible .wa-float-label {
+  clip-path: inset(0 0 0 0 round 999px);
+  transform: translateY(-50%) translateX(0);
+}
+
+@media (hover: none) and (max-width: 600px) {
+  .wa-float:hover .wa-float-label {
+    clip-path: inset(0 0 0 100% round 999px);
+    transform: translateY(-50%) translateX(6px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .action-btn, .project-card, .card-desktop-img { transition: none; }
+  .action-btn, .project-card, .card-desktop-img, .wa-float, .wa-float-label { transition: none; }
 }
