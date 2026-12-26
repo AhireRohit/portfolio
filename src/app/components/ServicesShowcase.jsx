@@ -36,8 +36,8 @@ const SERVICE_ITEMS = [
     icon: Cpu,
     title: { en: 'Custom web applications', de: 'Web-Anwendungen' },
     desc: {
-      en: 'Interactive calculators, quote builders, schedulers, and AI-assisted customer workflows',
-      de: 'Interaktive Rechner, Konfiguratoren, Planer und KI-gestützte Kundenabläufe',
+      en: 'Interactive calculators, quote builders, schedulers, and automated customer inquiry flows',
+      de: 'Interaktive Rechner, Konfiguratoren, Planer und automatisierte Anfrageprozesse',
     },
   },
   {
@@ -69,7 +69,7 @@ const SERVICE_ITEMS = [
   },
 ];
 
-export default function ServicesShowcase({ lang }) {
+export default function ServicesShowcase({ lang, projectCount = 10 }) {
   const [active, setActive] = useState('ecommerce');
   const [cartQty, setCartQty] = useState(1);
   const [size, setSize] = useState('M');
@@ -176,7 +176,7 @@ export default function ServicesShowcase({ lang }) {
                   </div>
                   <div>
                     <span className="mock-muted">{isDe ? 'Konzept-Demos' : 'Concept demos'}</span>
-                    <strong>7 {isDe ? 'Branchen live' : 'industries live'}</strong>
+                    <strong>{projectCount} {isDe ? 'Branchen live' : 'industries live'}</strong>
                   </div>
                 </div>
                 <a href="./express-waschcenter/" className="mock-inline-link">

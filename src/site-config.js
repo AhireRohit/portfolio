@@ -1,23 +1,16 @@
-/**
- * Central portfolio configuration for Rohit Ahire.
- * Real details found in git config are pre-populated.
- * Replace empty strings with your real contact/resume links before publishing.
- * No fake emails, phone numbers, employers, or URLs are published by default.
- */
 export const SITE_CONFIG = {
   fullName: 'Rohit Ahire',
-  firstName: 'ROHIT',
-  lastName: 'AHIRE',
-  brandName: 'ROHIT AHIRE',
+  brandName: 'Rohit Ahire',
   role: {
-    en: 'AI/ML Engineer & Creative Full-Stack Developer',
-    de: 'KI/ML-Entwickler & Creative Full-Stack Developer',
+    en: 'Independent Web Developer · Germany',
+    de: 'Unabhängiger Webentwickler · Deutschland',
   },
-  location: 'Germany · Remote Worldwide',
+  location: 'Germany',
+  portraitUrl: './images/rohit-ahire.jpg',
   githubUrl: 'https://github.com/AhireRohit',
-  linkedinUrl: '', // e.g. 'https://linkedin.com/in/your-handle'
-  contactEmail: '', // e.g. 'hello@yourdomain.com'
-  whatsappNumber: '4915510482913', // +49 15510482913
-  bookingUrl: '', // e.g. 'https://cal.com/yourname'
-  resumeUrl: '', // e.g. './resume.pdf' (place PDF inside public/)
+  linkedinUrl: '',
+  contactEmail: 'rohit.ahire2403@gmail.com',
+  whatsappNumber: '4915510482913',
+  whatsappDisplay: '+49 15510482913',
+  resumeUrl: '',
 };

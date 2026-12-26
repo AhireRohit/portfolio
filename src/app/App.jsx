@@ -3,18 +3,15 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check, Copy, Mail, FileText, Terminal, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Mail, FileText, MessageCircle } from 'lucide-react';
 
 import { SITE_CONFIG } from '../site-config.js';
 import { PROJECTS, SKILLS } from './data.js';
 import WebGLBackground from './components/WebGLBackground.jsx';
 import MagneticButton from './components/MagneticButton.jsx';
-import Preloader from './components/Preloader.jsx';
 import ProjectCard3D from './components/ProjectCard3D.jsx';
 import ProjectModal from './components/ProjectModal.jsx';
 import ServicesShowcase from './components/ServicesShowcase.jsx';
-import NeuralLab from './components/NeuralLab.jsx';
-import EasterEggTerminal from './components/EasterEggTerminal.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -49,18 +46,27 @@ export default function App() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [skillFilter, setSkillFilter] = useState('all');
-  const [auroraMode, setAuroraMode] = useState(false);
-  const [termOpen, setTermOpen] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState(false);
-  const [copiedBrief, setCopiedBrief] = useState(false);
-  const [toast, setToast] = useState('');
   const [clock, setClock] = useState('');
 
   const hSectionRef = useRef(null);
   const hTrackRef = useRef(null);
-  const marqueeTopRef = useRef(null);
-  const marqueeBotRef = useRef(null);
   const lenisRef = useRef(null);
+
+  const projectCount = PROJECTS.length;
+  const isDe = lang === 'de';
+
+  const whatsappHref = useMemo(() => {
+    const msg = isDe
+      ? 'Hallo Rohit, ich interessiere mich für eine Website für mein Unternehmen.'
+      : 'Hello Rohit, I am interested in a website for my business.';
+    return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+  }, [isDe]);
+
+  const emailHref = useMemo(() => {
+    const subject = isDe ? 'Anfrage für eine Website' : 'Website project inquiry';
+    return `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}`;
+  }, [isDe]);
 
   useEffect(() => {
     const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -77,7 +83,7 @@ export default function App() {
     try {
       localStorage.setItem(LANG_KEY, lang);
     } catch {
-      // ignore
+      // ignore storage errors
     }
   }, [lang]);
 
@@ -88,48 +94,20 @@ export default function App() {
           timeZone: 'Europe/Berlin',
           hour: '2-digit',
           minute: '2-digit',
-          second: '2-digit',
           hour12: false,
         }).format(new Date())
       );
     };
     updateClock();
-    const id = setInterval(updateClock, 1000);
+    const id = setInterval(updateClock, 30000);
     return () => clearInterval(id);
   }, []);
 
-  // Hidden Easter Egg triggers: Shift+E toggles Aurora Shader, typing "rohit" opens terminal
-  useEffect(() => {
-    let buffer = '';
-    const onKey = (e) => {
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-      if (e.shiftKey && (e.key === 'E' || e.key === 'e')) {
-        setAuroraMode((prev) => {
-          const next = !prev;
-          setToast(next ? 'Aurora shader active' : 'Default shader restored');
-          setTimeout(() => setToast(''), 2400);
-          return next;
-        });
-        return;
-      }
-      if (e.key.length === 1) {
-        buffer = (buffer + e.key.toLowerCase()).slice(-5);
-        if (buffer === 'rohit') {
-          setTermOpen(true);
-          buffer = '';
-        }
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
-  // FIXED: Lenis smooth scrolling wired cleanly to GSAP ticker (seconds -> milliseconds!)
   useEffect(() => {
     if (reducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       wheelMultiplier: 1.0,
@@ -140,18 +118,9 @@ export default function App() {
     const onLenisScroll = () => ScrollTrigger.update();
     lenis.on('scroll', onLenisScroll);
 
-    let marqPos = 0;
     const raf = (timeSeconds) => {
-      // CRITICAL FIX: GSAP ticker passes time in SECONDS, Lenis expects MILLISECONDS.
+      // GSAP ticker passes time in seconds; Lenis expects milliseconds.
       lenis.raf(timeSeconds * 1000);
-      const vel = Math.max(-14, Math.min(14, lenis.velocity || 0));
-      marqPos = (marqPos + 0.025 + Math.abs(vel) * 0.022) % 50;
-      if (marqueeTopRef.current) {
-        marqueeTopRef.current.style.transform = `translate3d(-${marqPos}%, 0, 0)`;
-      }
-      if (marqueeBotRef.current) {
-        marqueeBotRef.current.style.transform = `translate3d(-${50 - marqPos}%, 0, 0)`;
-      }
     };
 
     gsap.ticker.add(raf);
@@ -174,7 +143,7 @@ export default function App() {
             start: 'top top',
             end: () => `+=${getScrollDist()}`,
             pin: true,
-            scrub: 0.6,
+            scrub: 0.55,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
@@ -182,15 +151,15 @@ export default function App() {
       });
 
       gsap.from('.reveal-once', {
-        y: 28,
+        y: 22,
         opacity: 0,
-        duration: 0.7,
+        duration: 0.6,
         stagger: 0.08,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: '#services',
-          start: 'top 82%',
+          start: 'top 84%',
           once: true,
         },
       });
@@ -213,7 +182,7 @@ export default function App() {
     const el = document.querySelector(id);
     if (!el) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, { duration: 0.85, offset: -16, force: true });
+      lenisRef.current.scrollTo(el, { duration: 0.8, offset: -16, force: true });
     } else {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -230,39 +199,16 @@ export default function App() {
       setCopiedUrl(true);
       setTimeout(() => setCopiedUrl(false), 2200);
     } catch {
-      setToast(window.location.href);
-      setTimeout(() => setToast(''), 2400);
+      // clipboard unavailable
     }
   };
-
-  const copyDemoBrief = async () => {
-    const template =
-      lang === 'de'
-        ? 'Anfrage für eine kostenlose Website-Demo\n- Unternehmen & Branche:\n- Aktuelle Website (falls vorhanden):\n- Gewünschte Funktionen (Website / Shop / Buchung / Dashboard):\n- Wunschtermin:'
-        : 'Free website demo request\n- Business name & industry:\n- Current website (if any):\n- Needed features (website / store / booking / dashboard):\n- Preferred timeline:';
-    try {
-      await navigator.clipboard.writeText(template);
-      setCopiedBrief(true);
-      setToast(lang === 'de' ? 'Demo-Anfragevorlage kopiert' : 'Demo brief template copied');
-      setTimeout(() => {
-        setCopiedBrief(false);
-        setToast('');
-      }, 2400);
-    } catch {
-      setToast(lang === 'de' ? 'Kopieren nicht verfügbar' : 'Clipboard unavailable');
-      setTimeout(() => setToast(''), 2400);
-    }
-  };
-
-  const isDe = lang === 'de';
 
   return (
-    <div className={`app-shell ${auroraMode ? 'is-aurora' : ''}`}>
-      <WebGLBackground auroraMode={auroraMode} reducedMotion={reducedMotion} />
-      <Preloader reducedMotion={reducedMotion} />
+    <div className="app-shell">
+      <WebGLBackground reducedMotion={reducedMotion} />
 
       <a className="skip-link" href="#work">
-        {isDe ? 'Zu den Konzepten springen' : 'Skip to concept work'}
+        {isDe ? 'Zu den Projekten springen' : 'Skip to concept projects'}
       </a>
 
       <header className="cine-header">
@@ -279,13 +225,13 @@ export default function App() {
 
         <nav className="cine-nav" aria-label={isDe ? 'Hauptnavigation' : 'Primary navigation'}>
           <button type="button" onClick={() => scrollTo('#work')}>
-            {isDe ? 'Konzepte' : 'Concepts'}
+            {isDe ? 'Projekte' : 'Projects'}
           </button>
           <button type="button" onClick={() => scrollTo('#services')}>
             {isDe ? 'Leistungen' : 'Services'}
           </button>
-          <button type="button" onClick={() => scrollTo('#lab')}>
-            {isDe ? 'Systeme' : 'Architecture'}
+          <button type="button" onClick={() => scrollTo('#about')}>
+            {isDe ? 'Über mich' : 'About'}
           </button>
           <button type="button" onClick={() => scrollTo('#contact')}>
             {isDe ? 'Kontakt' : 'Contact'}
@@ -311,15 +257,6 @@ export default function App() {
               EN
             </button>
           </div>
-          <button
-            type="button"
-            className="icon-chip"
-            onClick={() => setAuroraMode((p) => !p)}
-            aria-label={isDe ? 'Aurora-Shader umschalten' : 'Toggle Aurora shader mode'}
-            title="Shift+E"
-          >
-            <Sparkles size={14} strokeWidth={1.7} />
-          </button>
         </div>
       </header>
 
@@ -329,9 +266,9 @@ export default function App() {
           <div className="hero-content">
             <motion.p
               className="hero-role"
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: reducedMotion ? 0 : 0.75, duration: 0.55 }}
+              transition={{ delay: reducedMotion ? 0 : 0.08, duration: 0.45 }}
             >
               {SITE_CONFIG.role[lang]}
             </motion.p>
@@ -339,80 +276,74 @@ export default function App() {
             <h1 className="hero-headline">
               <span className="hl-row">
                 <motion.span
-                  initial={{ y: '105%' }}
+                  initial={{ y: '100%' }}
                   animate={{ y: '0%' }}
-                  transition={{ delay: reducedMotion ? 0 : 0.82, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ delay: reducedMotion ? 0 : 0.14, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  {isDe ? 'Websites, Shops und' : 'Websites, stores and'}
+                  {isDe ? 'Websites, die neue' : 'Websites built to bring'}
                 </motion.span>
               </span>
               <span className="hl-row hl-indent">
                 <motion.span
-                  initial={{ y: '105%' }}
+                  initial={{ y: '100%' }}
                   animate={{ y: '0%' }}
-                  transition={{ delay: reducedMotion ? 0 : 0.92, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ delay: reducedMotion ? 0 : 0.22, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  {isDe ? 'KI-Systeme für Betriebe' : 'AI systems built to ship'}
+                  {isDe ? 'Kunden für Sie gewinnen' : 'small businesses customers'}
                 </motion.span>
               </span>
             </h1>
 
             <motion.div
               className="hero-bottom-row"
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: reducedMotion ? 0 : 1.05, duration: 0.6 }}
+              transition={{ delay: reducedMotion ? 0 : 0.32, duration: 0.5 }}
             >
               <p className="hero-lead">
                 {isDe
-                  ? 'Individuelle Websites, Online-Shops, Web-Apps und KI-Integrationen — klar gestaltet, schnell umgesetzt und auf Kundenanfragen ausgerichtet.'
-                  : 'Custom websites, online stores, web apps, and practical AI integrations designed to turn visitors into real inquiries.'}
+                  ? 'Ich entwickle moderne Websites, Online-Shops und praktische Buchungs- sowie Anfrage-Lösungen für kleine Unternehmen. Klar gestaltet, mobil optimal nutzbar und direkt auf Anfragen ausgerichtet.'
+                  : 'I build modern websites, online stores, and practical booking and inquiry workflows for small businesses. Clear to read, fast on phones, and designed to turn visitors into real requests.'}
               </p>
 
               <div className="hero-ctas">
                 <MagneticButton
+                  as="a"
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-primary-cine"
-                  onClick={() => scrollTo('#contact')}
                 >
-                  {isDe ? 'Kostenlose Demo anfragen' : 'Request a free demo'}
-                  <ArrowUpRight size={16} strokeWidth={1.8} />
+                  <MessageCircle size={16} strokeWidth={1.8} />
+                  {isDe ? 'Per WhatsApp schreiben' : 'Message on WhatsApp'}
                 </MagneticButton>
                 <MagneticButton
                   className="btn-ghost-cine"
                   onClick={() => scrollTo('#work')}
                 >
-                  {isDe ? 'Zehn Konzepte ansehen' : 'Explore ten concepts'}
+                  {isDe ? `${projectCount} Konzepte ansehen` : `View ${projectCount} concepts`}
+                  <ArrowUpRight size={16} strokeWidth={1.8} />
                 </MagneticButton>
               </div>
             </motion.div>
           </div>
         </section>
 
-        {/* 2. Scroll-Velocity Kinetic Marquee */}
-        <section className="marquee-band" aria-hidden="true">
-          <div className="marquee-row" ref={marqueeTopRef}>
-            <span>E-commerce &nbsp;&nbsp; Web applications &nbsp;&nbsp; AI workflows &nbsp;&nbsp; Responsive UI &nbsp;&nbsp; Dashboards &nbsp;&nbsp;</span>
-            <span>E-commerce &nbsp;&nbsp; Web applications &nbsp;&nbsp; AI workflows &nbsp;&nbsp; Responsive UI &nbsp;&nbsp; Dashboards &nbsp;&nbsp;</span>
-          </div>
-          <div className="marquee-row marquee-outline" ref={marqueeBotRef}>
-            <span>Three.js &nbsp;&nbsp; React &nbsp;&nbsp; GSAP ScrollTrigger &nbsp;&nbsp; Lenis physics &nbsp;&nbsp; WhatsApp booking &nbsp;&nbsp;</span>
-            <span>Three.js &nbsp;&nbsp; React &nbsp;&nbsp; GSAP ScrollTrigger &nbsp;&nbsp; Lenis physics &nbsp;&nbsp; WhatsApp booking &nbsp;&nbsp;</span>
-          </div>
-        </section>
-
-        {/* 3. Horizontal Scrolling 3D Concept Showcase */}
+        {/* 2. Horizontal Scrolling Concept Showcase */}
         <section className="horizontal-section" id="work" ref={hSectionRef}>
           <div className="h-header">
             <div>
               <p className="section-label">{isDe ? 'Konzept-Demonstrationen' : 'Concept demonstrations'}</p>
               <h2>
-                {isDe ? 'Zehn eigenständige Branchen-Konzepte' : 'Ten distinct interactive concepts'}
+                {isDe
+                  ? `${projectCount} eigenständige Branchen-Konzepte`
+                  : `${projectCount} distinct industry concepts`}
               </h2>
             </div>
             <p className="h-sub">
               {isDe
-                ? 'Alle Demos sind eigenständige Konzept-Demonstrationen ohne Auftraggeber-Verbindung. Vertikal scrollen gleitet horizontal durch die Projekte.'
-                : 'Every piece below is a labeled concept demonstration rather than a real client contract. Scroll vertically to move horizontally across all ten demos.'}
+                ? `Alle ${projectCount} Websites sind eigenständige Konzept-Demonstrationen und keine bezahlten Kundenaufträge. Jede Demo enthält einen regelbasierten FAQ-Chat und eine WhatsApp-Übergabe.`
+                : `All ${projectCount} sites below are independent concept demonstrations rather than client contracts. Each demo includes a rule-based FAQ chat and a WhatsApp inquiry flow.`}
             </p>
           </div>
 
@@ -430,58 +361,94 @@ export default function App() {
           </div>
         </section>
 
-        {/* 4. Interactive Services & Live Mini-Mockups */}
+        {/* 3. Interactive Services & Live Mini-Mockups */}
         <section className="services-section" id="services">
           <div className="section-shell">
             <div className="reveal-once section-head-split">
               <div>
                 <p className="section-label">{isDe ? 'Leistungen für kleine Unternehmen' : 'Built for small businesses'}</p>
-                <h2>{isDe ? 'Was Sie konkret bekommen' : 'Interactive capability previews'}</h2>
+                <h2>{isDe ? 'Praktische Lösungen für Ihren Alltag' : 'Practical solutions for your business'}</h2>
               </div>
               <p className="section-sub">
                 {isDe
-                  ? 'Klicken Sie sich durch die sechs Bausteine — jedes Beispiel zeigt eine funktionierende Vorschau direkt im Browser.'
-                  : 'Select any capability below to interact with a live miniature preview covering stores, web apps, auth, checkout, and dashboards.'}
+                  ? 'Wählen Sie einen Baustein, um direkt im Browser zu testen, wie Online-Shops, Buchungen, Kundenkonten und Übersichten funktionieren.'
+                  : 'Select any option below to try a working preview for online stores, booking flows, customer accounts, and internal dashboards.'}
               </p>
             </div>
-            <ServicesShowcase lang={lang} />
+            <ServicesShowcase lang={lang} projectCount={projectCount} />
           </div>
         </section>
 
-        {/* 5. Interactive Architecture Lab */}
-        <section className="lab-section" id="lab">
-          <div className="section-shell">
-            <div className="section-head-split">
-              <div>
-                <p className="section-label">{isDe ? 'System-Architektur' : 'System architecture'}</p>
-                <h2>{isDe ? 'Vom Frontend bis zur Automation' : 'Frontend craft meets real workflows'}</h2>
-              </div>
-              <p className="section-sub">
+        {/* 4. Editorial About Me Section */}
+        <section className="about-section" id="about">
+          <div className="section-shell about-grid">
+            <div className="about-portrait-wrap">
+              <img
+                src={SITE_CONFIG.portraitUrl}
+                alt={SITE_CONFIG.fullName}
+                className="about-portrait"
+                width="900"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div className="about-copy">
+              <p className="section-label">{isDe ? 'Über mich' : 'About me'}</p>
+              <h2>{SITE_CONFIG.fullName}</h2>
+              <p className="about-lead">
                 {isDe
-                  ? 'Wählen Sie einen Knoten im Diagramm, um Architektur und Nutzen für Ihren Betrieb zu erkunden.'
-                  : 'Select any node in the graph to inspect how custom interfaces, AI automation, and WhatsApp flows connect.'}
+                  ? 'Ich bin Rohit Ahire, ein unabhängiger Webentwickler mit Sitz in Deutschland. Ich entwickle moderne Websites, Online-Shops und individuelle digitale Lösungen für kleine Unternehmen.'
+                  : 'I am Rohit Ahire, an independent web developer based in Germany. I build modern websites, online stores, and custom digital solutions for small businesses.'}
               </p>
+              <p className="about-body">
+                {isDe
+                  ? 'Mein Fokus liegt auf Ergebnissen, die im Tagesgeschäft helfen: einen professionellen Online-Auftritt aufbauen, mehr Kunden gewinnen, Produkte online verkaufen, Termine digital annehmen und wiederkehrende Fragen zuverlässig beantworten.'
+                  : 'My focus is on practical results that help run a business day to day: building a professional online presence, attracting more customers, selling products online, accepting bookings, and handling repetitive inquiries reliably.'}
+              </p>
+              <p className="about-body">
+                {isDe
+                  ? 'Alle gezeigten Demos sind Funktionskonzepte mit regelbasierten FAQ-Chatbots. Wenn ein Unternehmen weitergehende Automatisierung benötigt, richte ich auf Wunsch optionale Live-KI-Integrationen ein.'
+                  : 'Every demo on this site is a working concept featuring a rule-based FAQ chatbot. When a business needs broader automation, I also build optional live AI integrations tailored to your actual workflow.'}
+              </p>
+
+              <div className="about-actions">
+                <MagneticButton as="a" href={emailHref} className="btn-primary-cine">
+                  <Mail size={16} strokeWidth={1.7} />
+                  {SITE_CONFIG.contactEmail}
+                </MagneticButton>
+                <MagneticButton
+                  as="a"
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost-cine"
+                >
+                  <MessageCircle size={16} strokeWidth={1.7} />
+                  {SITE_CONFIG.whatsappDisplay}
+                </MagneticButton>
+              </div>
             </div>
-            <NeuralLab lang={lang} />
           </div>
         </section>
 
-        {/* 6. Filterable Technical Stack */}
+        {/* 5. Filterable Capabilities */}
         <section className="skills-section" id="skills">
           <div className="section-shell">
             <div className="section-head-split">
               <div>
-                <p className="section-label">{isDe ? 'Technologien' : 'Technical stack'}</p>
-                <h2>{isDe ? 'Werkzeuge im Einsatz' : 'Tools in production'}</h2>
+                <p className="section-label">{isDe ? 'Schwerpunkte' : 'What I deliver'}</p>
+                <h2>{isDe ? 'Leistungen im Überblick' : 'Core capabilities'}</h2>
               </div>
 
-              <div className="skill-filters" role="group" aria-label={isDe ? 'Skills filtern' : 'Filter skills'}>
+              <div className="skill-filters" role="group" aria-label={isDe ? 'Schwerpunkte filtern' : 'Filter capabilities'}>
                 {[
                   ['all', isDe ? 'Alle' : 'All'],
-                  ['ai', 'AI & ML'],
-                  ['frontend', 'Frontend'],
-                  ['motion', 'WebGL & Motion'],
-                  ['backend', 'Backend & APIs'],
+                  ['web', isDe ? 'Websites' : 'Websites'],
+                  ['commerce', isDe ? 'Online-Shops' : 'E-commerce'],
+                  ['apps', isDe ? 'Buchung & Tools' : 'Booking & tools'],
+                  ['automation', isDe ? 'Chat & Automation' : 'Chat & automation'],
                 ].map(([key, label]) => (
                   <button
                     key={key}
@@ -501,11 +468,11 @@ export default function App() {
                 <motion.div
                   key={skill.name}
                   layout
-                  initial={{ opacity: 0, scale: 0.94 }}
+                  initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.94 }}
-                  transition={{ duration: 0.24 }}
-                  className={`skill-chip domain-${skill.domain}`}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.2 }}
+                  className="skill-chip"
                 >
                   {skill.name}
                 </motion.div>
@@ -514,37 +481,35 @@ export default function App() {
           </div>
         </section>
 
-        {/* 7. Final Contact Stage */}
+        {/* 6. Final Contact Stage */}
         <section className="contact-stage" id="contact">
           <div className="section-shell contact-inner">
-            <p className="section-label">{isDe ? 'Kostenlose Konzept-Demo' : 'Free website demo'}</p>
+            <p className="section-label">{isDe ? 'Unverbindliches Gespräch' : 'Get in touch'}</p>
             <h2 className="contact-mega">
-              {isDe ? 'Lassen Sie uns Ihr Projekt bauen' : 'Let us build your next site'}
+              {isDe ? 'Starten wir Ihr Projekt' : 'Ready to build your website?'}
             </h2>
             <p className="contact-sub">
               {isDe
-                ? 'Beschreiben Sie kurz Ihren Betrieb — Sie erhalten eine konkrete Konzept-Vorschau, bevor Sie sich entscheiden.'
-                : 'Share a short summary of your business and goals to receive a tailored homepage concept before committing.'}
+                ? 'Schreiben Sie mir kurz per E-Mail oder WhatsApp, was Ihr Unternehmen braucht. Ich antworte persönlich und mache Ihnen einen klaren Vorschlag.'
+                : 'Send a short message by email or WhatsApp describing what your business needs. I will reply directly with a clear recommendation and timeline.'}
             </p>
 
             <div className="contact-btn-row">
-              {SITE_CONFIG.contactEmail ? (
-                <MagneticButton
-                  as="a"
-                  href={`mailto:${SITE_CONFIG.contactEmail}?subject=Free%20website%20demo%20request`}
-                  className="btn-primary-cine"
-                >
-                  <Mail size={16} strokeWidth={1.7} /> {isDe ? 'Demo per E-Mail anfragen' : 'Request demo by email'}
-                </MagneticButton>
-              ) : (
-                <MagneticButton
-                  className="btn-primary-cine"
-                  onClick={copyDemoBrief}
-                >
-                  {copiedBrief ? <Check size={16} strokeWidth={1.8} /> : <Copy size={16} strokeWidth={1.7} />}
-                  {copiedBrief ? (isDe ? 'Vorlage kopiert' : 'Brief copied') : isDe ? 'Demo-Anfragevorlage kopieren' : 'Copy free demo brief'}
-                </MagneticButton>
-              )}
+              <MagneticButton as="a" href={emailHref} className="btn-primary-cine">
+                <Mail size={16} strokeWidth={1.7} />
+                {isDe ? 'E-Mail senden' : 'Send an email'}
+              </MagneticButton>
+
+              <MagneticButton
+                as="a"
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost-cine"
+              >
+                <MessageCircle size={16} strokeWidth={1.7} />
+                WhatsApp ({SITE_CONFIG.whatsappDisplay})
+              </MagneticButton>
 
               <MagneticButton
                 as="a"
@@ -553,7 +518,7 @@ export default function App() {
                 rel="noopener noreferrer"
                 className="btn-ghost-cine"
               >
-                <GitHubIcon /> GitHub (@AhireRohit)
+                <GitHubIcon /> GitHub
               </MagneticButton>
 
               {SITE_CONFIG.linkedinUrl && (
@@ -580,28 +545,11 @@ export default function App() {
                 </MagneticButton>
               )}
 
-              <MagneticButton
-                className="btn-ghost-cine"
-                onClick={copyPortfolioUrl}
-              >
+              <MagneticButton className="btn-ghost-cine" onClick={copyPortfolioUrl}>
                 {copiedUrl ? <Check size={15} strokeWidth={1.8} /> : <Copy size={15} strokeWidth={1.7} />}
-                {copiedUrl ? (isDe ? 'Link kopiert' : 'URL copied') : isDe ? 'Link kopieren' : 'Copy portfolio URL'}
+                {copiedUrl ? (isDe ? 'Link kopiert' : 'Link copied') : isDe ? 'Link kopieren' : 'Copy link'}
               </MagneticButton>
             </div>
-
-            {!SITE_CONFIG.contactEmail && (
-              <p className="config-note">
-                {isDe ? (
-                  <>
-                    Eigene E-Mail, LinkedIn, WhatsApp und Lebenslauf-PDF können zentral in <code>src/site-config.js</code> eingetragen werden.
-                  </>
-                ) : (
-                  <>
-                    Add your real email, LinkedIn URL, WhatsApp number, and resume PDF inside <code>src/site-config.js</code>.
-                  </>
-                )}
-              </p>
-            )}
           </div>
         </section>
       </main>
@@ -612,16 +560,12 @@ export default function App() {
           <span>{SITE_CONFIG.location}</span>
           {clock && <span className="tabular">{clock} CET</span>}
         </div>
-
-        <button
-          type="button"
-          className="term-trigger"
-          onClick={() => setTermOpen(true)}
-          title={isDe ? 'Terminal öffnen (oder "rohit" tippen)' : 'Open terminal (or type "rohit")'}
-        >
-          <Terminal size={13} strokeWidth={1.7} />
-          <span>Terminal</span>
-        </button>
+        <div className="footer-links">
+          <a href={emailHref}>{SITE_CONFIG.contactEmail}</a>
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+            {SITE_CONFIG.whatsappDisplay}
+          </a>
+        </div>
       </footer>
 
       <ProjectModal
@@ -631,19 +575,6 @@ export default function App() {
         onClose={() => setSelectedProject(null)}
         onNavigate={setSelectedProject}
       />
-
-      <EasterEggTerminal
-        open={termOpen}
-        onClose={() => setTermOpen(false)}
-        auroraMode={auroraMode}
-        onToggleAurora={() => setAuroraMode((p) => !p)}
-      />
-
-      {toast && (
-        <div className="cine-toast" role="status" aria-live="polite">
-          {toast}
-        </div>
-      )}
     </div>
   );
 }

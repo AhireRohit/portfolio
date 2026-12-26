@@ -12,7 +12,6 @@ const VERTEX = `
 const FRAGMENT = `
   uniform float uTime;
   uniform vec2 uResolution;
-  uniform float uAurora;
   varying vec2 vUv;
 
   vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
@@ -47,43 +46,29 @@ const FRAGMENT = `
     float aspect = uResolution.x / max(uResolution.y, 1.0);
     vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
 
-    float t = uTime * 0.09;
-    float n1 = snoise(p * 1.2 + vec2(t, -t * 0.6));
-    float n2 = snoise(p * 2.1 - vec2(t * 0.5, t * 0.35) + n1 * 0.45);
-    float field = smoothstep(-0.6, 0.9, n1 * 0.55 + n2 * 0.45);
+    float t = uTime * 0.045;
+    float n1 = snoise(p * 0.95 + vec2(t, -t * 0.5));
+    float field = smoothstep(-0.4, 0.95, n1);
 
-    vec3 base = vec3(0.031, 0.035, 0.047);
-    vec3 cobalt = vec3(0.08, 0.16, 0.44);
-    vec3 lime = vec3(0.42, 0.62, 0.14);
-    vec3 auroraA = vec3(0.06, 0.46, 0.62);
-    vec3 auroraB = vec3(0.58, 0.18, 0.50);
-
-    vec3 c1 = mix(cobalt, auroraA, uAurora);
-    vec3 c2 = mix(lime, auroraB, uAurora);
+    // Subtle, calm studio dark background with restrained cool warmth
+    vec3 base = vec3(0.039, 0.043, 0.055);
+    vec3 tint = vec3(0.08, 0.13, 0.24);
+    vec3 warm = vec3(0.14, 0.12, 0.09);
 
     vec3 col = base;
-    col += c1 * smoothstep(0.22, 0.88, field) * 0.28;
-    col += c2 * smoothstep(0.62, 1.0, n2) * 0.09;
-
-    float vig = smoothstep(1.4, 0.2, length(p * 0.88));
-    col *= mix(0.52, 1.0, vig);
+    col += tint * field * 0.35;
+    col += warm * smoothstep(0.55, 1.0, 1.0 - uv.y) * 0.22;
 
     gl_FragColor = vec4(col, 1.0);
   }
 `;
 
 /**
- * Lightweight, ambient WebGL backdrop.
- * Zero pointer tracking, zero 2D particle O(n^2) loops, capped pixel ratio,
- * and pauses automatically when the tab is hidden or reduced-motion is preferred.
+ * Calm, low-intensity ambient backdrop.
+ * Capped at DPR 1.0, pauses when tab is hidden or reduced motion is enabled.
  */
-export default function WebGLBackground({ auroraMode, reducedMotion }) {
+export default function WebGLBackground({ reducedMotion }) {
   const glContainerRef = useRef(null);
-  const auroraRef = useRef(auroraMode ? 1 : 0);
-
-  useEffect(() => {
-    auroraRef.current = auroraMode ? 1 : 0;
-  }, [auroraMode]);
 
   useEffect(() => {
     const container = glContainerRef.current;
@@ -106,10 +91,9 @@ export default function WebGLBackground({ auroraMode, reducedMotion }) {
         alpha: false,
         depth: false,
         stencil: false,
-        powerPreference: 'high-performance',
+        powerPreference: 'low-power',
       });
-      // Lower pixel ratio keeps fragment shader silky at 60 FPS on high-DPI displays.
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+      renderer.setPixelRatio(1);
       renderer.setSize(window.innerWidth, window.innerHeight);
       container.innerHTML = '';
       container.appendChild(renderer.domElement);
@@ -117,7 +101,6 @@ export default function WebGLBackground({ auroraMode, reducedMotion }) {
       uniforms = {
         uTime: { value: 0 },
         uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
-        uAurora: { value: auroraRef.current },
       };
 
       geo = new THREE.PlaneGeometry(2, 2);
@@ -128,10 +111,8 @@ export default function WebGLBackground({ auroraMode, reducedMotion }) {
     }
 
     const resize = () => {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      renderer.setSize(w, h);
-      uniforms.uResolution.value.set(w, h);
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      uniforms.uResolution.value.set(window.innerWidth, window.innerHeight);
       if (reducedMotion) renderer.render(scene, camera);
     };
     window.addEventListener('resize', resize, { passive: true });
@@ -139,8 +120,7 @@ export default function WebGLBackground({ auroraMode, reducedMotion }) {
     const start = performance.now();
     const renderFrame = (now) => {
       if (disposed) return;
-      uniforms.uTime.value = reducedMotion ? 1.2 : (now - start) / 1000;
-      uniforms.uAurora.value += (auroraRef.current - uniforms.uAurora.value) * 0.06;
+      uniforms.uTime.value = reducedMotion ? 1.5 : (now - start) / 1000;
       renderer.render(scene, camera);
       if (!reducedMotion && !document.hidden) {
         rafId = requestAnimationFrame(renderFrame);
